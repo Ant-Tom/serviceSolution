@@ -1,0 +1,63 @@
+import Link from "next/link";
+import { company, nav, solutions } from "@/content/site";
+import { Logo } from "@/components/logo";
+
+export function SiteFooter() {
+  return (
+    <footer className="bg-ink text-white/75">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.2fr_1fr_1fr]">
+        <div className="space-y-4">
+          <span className="text-white">
+            <Logo />
+          </span>
+          <p className="max-w-xs text-sm">{company.tagline}.</p>
+        </div>
+        <div>
+          <h2 className="mb-3 text-sm font-semibold text-white">Решения</h2>
+          <ul className="space-y-1.5 text-sm">
+            {solutions.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/solutions/${s.slug}`} className="hover:text-white">
+                  {s.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 className="mb-3 text-sm font-semibold text-white">Связаться</h2>
+          <address className="space-y-1.5 text-sm not-italic">
+            <a href={company.phoneHref} className="block text-lg font-semibold text-white tabular-nums">
+              {company.phone}
+            </a>
+            <a href={`mailto:${company.email}`} className="block hover:text-white">
+              {company.email}
+            </a>
+            <p>{company.address}</p>
+            <p>{company.hours}</p>
+          </address>
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+            {nav.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="hover:text-white">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <p className="mx-auto max-w-7xl px-5 py-5 text-xs text-white/50 sm:px-8">
+          © {company.since}–<CurrentYear /> {company.fullName}
+        </p>
+      </div>
+    </footer>
+  );
+}
+
+/** Год кэшируется вместе со страницей и обновляется при пересборке кэша. */
+async function CurrentYear() {
+  "use cache";
+  return new Date().getFullYear();
+}

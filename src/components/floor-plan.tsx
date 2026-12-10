@@ -1,0 +1,158 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { solutions } from "@/content/site";
+
+type Layer = "camera" | "access" | "fire" | "network" | "phone";
+
+const layerSolutions = solutions.filter((s) => s.layer) as (typeof solutions[number] & { layer: Layer })[];
+
+const LAYER_COLOR: Record<Layer, string> = {
+  camera: "var(--signal)",
+  access: "var(--signal)",
+  fire: "#ff6a4d",
+  network: "#7fd3ff",
+  phone: "#c7d3d9",
+};
+
+/** Поэтажный план условного объекта: каждая система — свой слой. */
+export function FloorPlan() {
+  const [active, setActive] = useState<Layer | null>(null);
+
+  const layerProps = (layer: Layer) => ({
+    style: {
+      opacity: active === null || active === layer ? 1 : 0.12,
+      transition: "opacity 200ms ease",
+    },
+    "data-layer": layer,
+  });
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-[1fr_15rem] lg:items-start">
+      <svg
+        viewBox="0 0 640 440"
+        className="h-auto w-full"
+        role="img"
+        aria-label="План объекта: камеры, контроль доступа, пожарные датчики, сеть и телефония"
+      >
+        <defs>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
+          </pattern>
+        </defs>
+        <rect width="640" height="440" fill="url(#grid)" />
+
+        {/* Стены */}
+        <g fill="none" stroke="rgba(255,255,255,0.75)" strokeLinecap="square">
+          <path strokeWidth="5" d="M20 20H620V420H410M350 420H20V20" />
+          <path
+            strokeWidth="3"
+            d="M360 20V120M360 160V240 M500 20V90M500 130V160 M360 160H620 M20 240H160M200 240H330M370 240H620 M20 290H130M170 290H360M400 290H520M560 290H620 M300 290V420 M460 290V420"
+          />
+        </g>
+
+        {/* Подписи помещений */}
+        <g fill="rgba(255,255,255,0.45)" fontSize="12" fontFamily="inherit">
+          <text x="34" y="228">Офис</text>
+          <text x="374" y="148">Переговорная</text>
+          <text x="514" y="148">Серверная</text>
+          <text x="34" y="408">Склад</text>
+          <text x="314" y="408">Вход</text>
+          <text x="474" y="408">Цех</text>
+        </g>
+
+        {/* Видеонаблюдение: камеры и зоны обзора */}
+        <g {...layerProps("camera")}>
+          {[
+            { x: 28, y: 28, r: 45 },
+            { x: 612, y: 28, r: 135 },
+            { x: 28, y: 412, r: -45 },
+            { x: 612, y: 412, r: -135 },
+            { x: 340, y: 300, r: 60 },
+          ].map((c, i) => (
+            <g key={i} transform={`translate(${c.x} ${c.y}) rotate(${c.r})`}>
+              <path d="M0 0L110 -38A118 118 0 0 1 110 38Z" fill={LAYER_COLOR.camera} fillOpacity="0.1" />
+              <rect x="-2" y="-6" width="16" height="12" rx="2" fill={LAYER_COLOR.camera} />
+            </g>
+          ))}
+        </g>
+
+        {/* Контроль доступа: считыватели и турникет */}
+        <g {...layerProps("access")} fill={LAYER_COLOR.access}>
+          <rect x="356" y="410" width="10" height="20" />
+          <rect x="394" y="410" width="10" height="20" />
+          <path d="M366 420H394" stroke={LAYER_COLOR.access} strokeWidth="3" />
+          <rect x="506" y="94" width="10" height="10" />
+          <rect x="136" y="296" width="10" height="10" />
+          <rect x="406" y="296" width="10" height="10" />
+        </g>
+
+        {/* Пожарная сигнализация: дымовые датчики */}
+        <g {...layerProps("fire")} fill="none" stroke={LAYER_COLOR.fire} strokeWidth="2.5">
+          {[
+            [100, 80], [250, 80], [100, 180], [250, 180], [430, 70], [560, 60],
+            [160, 350], [380, 350], [540, 350], [250, 265], [480, 265],
+          ].map(([x, y]) => (
+            <g key={`${x}-${y}`}>
+              <circle cx={x} cy={y} r="8" />
+              <circle cx={x} cy={y} r="2.5" fill={LAYER_COLOR.fire} />
+            </g>
+          ))}
+        </g>
+
+        {/* Сеть: стойка, трассы СКС и точки Wi-Fi */}
+        <g {...layerProps("network")} stroke={LAYER_COLOR.network} fill="none">
+          <rect x="580" y="36" width="24" height="44" fill={LAYER_COLOR.network} fillOpacity="0.25" strokeWidth="2" />
+          <path
+            strokeWidth="1.5"
+            strokeDasharray="5 4"
+            d="M580 58H470V265H40 M180 265V130 M470 110H430 M380 265V340 M540 265V340 M160 265V340"
+          />
+          {[
+            [180, 130], [430, 110], [380, 340], [540, 340], [160, 340],
+          ].map(([x, y]) => (
+            <g key={`${x}-${y}`} strokeWidth="2">
+              <circle cx={x} cy={y} r="5" fill={LAYER_COLOR.network} />
+              <path d={`M${x - 10} ${y - 9}a14 14 0 0 1 20 0`} />
+              <path d={`M${x - 15} ${y - 14}a21 21 0 0 1 30 0`} />
+            </g>
+          ))}
+        </g>
+
+        {/* Телефония: рабочие места */}
+        <g {...layerProps("phone")} fill={LAYER_COLOR.phone}>
+          {[
+            [60, 130], [60, 200], [300, 130], [300, 200], [410, 40], [330, 380],
+          ].map(([x, y]) => (
+            <rect key={`${x}-${y}`} x={x} y={y} width="12" height="9" rx="2" />
+          ))}
+        </g>
+      </svg>
+
+      <ul className="grid gap-1 sm:grid-cols-2 lg:grid-cols-1" onMouseLeave={() => setActive(null)}>
+        {layerSolutions.map((s) => (
+          <li key={s.slug}>
+            <Link
+              href={`/solutions/${s.slug}`}
+              onMouseEnter={() => setActive(s.layer)}
+              onFocus={() => setActive(s.layer)}
+              onBlur={() => setActive(null)}
+              className="flex items-start gap-3 rounded-sm px-3 py-2.5 text-white/80 hover:bg-white/5 hover:text-white"
+            >
+              <span
+                aria-hidden="true"
+                className="mt-1.5 size-2.5 shrink-0 rounded-full"
+                style={{ background: LAYER_COLOR[s.layer] }}
+              />
+              <span>
+                <span className="block font-medium text-white">{s.title}</span>
+                <span className="block text-sm text-white/55">{s.short}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
