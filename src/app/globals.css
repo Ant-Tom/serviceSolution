@@ -7,13 +7,18 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-onest);
-  --font-heading: var(--font-onest);
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-signal: var(--signal);
-  --color-alarm: var(--alarm);
-  --color-steel: var(--steel);
+  --font-sans: var(--font-golos);
+  --font-heading: var(--font-geologica);
+  --color-luminous: var(--luminous);
+  --color-link: var(--link);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-band: var(--band);
+  --color-band-foreground: var(--band-foreground);
+  --color-band-muted: var(--band-muted);
+  --color-error: var(--error);
+  --color-error-on-band: var(--error-on-band);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -53,79 +58,114 @@
 }
 
 :root {
-  --background: #f3f5f6;
-  --foreground: #14232b;
+  /* Палитра «Luminous Blue 2027», светлая тема */
+  --background: #f4f6fa;
+  --foreground: #0e1a2b;
   --card: #ffffff;
-  --card-foreground: #14232b;
+  --card-foreground: #0e1a2b;
   --popover: #ffffff;
-  --popover-foreground: #14232b;
-  --primary: #14232b;
-  --primary-foreground: #f3f5f6;
-  --secondary: #dde3e6;
-  --secondary-foreground: #14232b;
-  --muted: #e7ebed;
-  --muted-foreground: #56656d;
-  --accent: #f5c400;
-  --accent-foreground: #14232b;
-  --destructive: #c8361f;
-  --border: #cfd7db;
-  --input: #cfd7db;
-  --ring: #14232b;
-  --chart-1: #f5c400;
-  --chart-2: #56656d;
-  --chart-3: #14232b;
-  --chart-4: #c8361f;
-  --chart-5: #8fa3ad;
-  --radius: 0.375rem;
-  --sidebar: #f3f5f6;
-  --sidebar-foreground: #14232b;
-  --sidebar-primary: #14232b;
-  --sidebar-primary-foreground: #f3f5f6;
-  --sidebar-accent: #e7ebed;
-  --sidebar-accent-foreground: #14232b;
-  --sidebar-border: #cfd7db;
-  --sidebar-ring: #14232b;
+  --popover-foreground: #0e1a2b;
+  --primary: #2f5fd0;
+  --primary-foreground: #ffffff;
+  --secondary: #e7ecf5;
+  --secondary-foreground: #0e1a2b;
+  --muted: #e7ecf5;
+  --muted-foreground: #4a5568;
+  --accent: #e7ecf5;
+  --accent-foreground: #0e1a2b;
+  --destructive: #c4321f;
+  --border: #d9dfea;
+  --input: #c6cfdd;
+  --ring: #2f5fd0;
+  --chart-1: #3d6fe0;
+  --chart-2: #ff6a2b;
+  --chart-3: #1fa7a0;
+  --chart-4: #e5484d;
+  --chart-5: #64748b;
+  --radius: 0.625rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0e1a2b;
+  --sidebar-primary: #2f5fd0;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e7ecf5;
+  --sidebar-accent-foreground: #0e1a2b;
+  --sidebar-border: #d9dfea;
+  --sidebar-ring: #2f5fd0;
 
-  /* Фирменные цвета: графит, сигнальный жёлтый, пожарный красный */
-  --ink: #14232b;
-  --ink-2: #1e323c;
-  --signal: #f5c400;
-  --alarm: #c8361f;
-  --steel: #8fa3ad;
+  /* Фирменные роли */
+  --luminous: #3d6fe0;      /* Luminous Blue: графика, выделения */
+  --link: #2f5fd0;          /* ссылки на светлом фоне, контраст 5.6:1 */
+  --cta: #ff6a2b;           /* Energy Orange: главная кнопка */
+  --cta-hover: #ff8148;
+  --cta-foreground: #1b0a02;
+  --band: #0e1a2b;          /* тёмный блок с формой */
+  --band-foreground: #eef2f8;
+  --band-muted: #a9b4c6;
+  --error: #c4321f;
+  --error-on-band: #ff9a8a;
+
+  /* План объекта */
+  --plan-bg: #ffffff;
+  --plan-grid: rgba(14, 26, 43, 0.05);
+  --plan-wall: #0e1a2b;
+  --plan-label: #64748b;
+  --layer-camera: #3d6fe0;
+  --layer-access: #ff6a2b;
+  --layer-fire: #e5484d;
+  --layer-network: #1fa7a0;
+  --layer-phone: #64748b;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #0b1524;
+  --foreground: #eef2f8;
+  --card: #111f33;
+  --card-foreground: #eef2f8;
+  --popover: #111f33;
+  --popover-foreground: #eef2f8;
+  --primary: #5b8bff;
+  --primary-foreground: #081022;
+  --secondary: #17283f;
+  --secondary-foreground: #eef2f8;
+  --muted: #17283f;
+  --muted-foreground: #a9b4c6;
+  --accent: #17283f;
+  --accent-foreground: #eef2f8;
+  --destructive: #ff8a7a;
+  --border: #22344d;
+  --input: #2d4260;
+  --ring: #7fa6ff;
+  --sidebar: #111f33;
+  --sidebar-foreground: #eef2f8;
+  --sidebar-primary: #5b8bff;
+  --sidebar-primary-foreground: #081022;
+  --sidebar-accent: #17283f;
+  --sidebar-accent-foreground: #eef2f8;
+  --sidebar-border: #22344d;
+  --sidebar-ring: #7fa6ff;
+
+  --luminous: #5b8bff;
+  --link: #8fb0ff;
+  --cta: #ff7a40;
+  --cta-hover: #ff9363;
+  --cta-foreground: #1b0a02;
+  --band: #111f33;
+  --band-foreground: #eef2f8;
+  --band-muted: #a9b4c6;
+  --error: #ff8a7a;
+  --error-on-band: #ff9a8a;
+
+  --plan-bg: #0f1d31;
+  --plan-grid: rgba(238, 242, 248, 0.05);
+  --plan-wall: #c9d4e5;
+  --plan-label: #8c9ab0;
+  --layer-camera: #6f9bff;
+  --layer-access: #ff8a52;
+  --layer-fire: #ff6b6b;
+  --layer-network: #4fd1c5;
+  --layer-phone: #a9b4c6;
+
+  color-scheme: dark;
 }
 
 @layer base {
@@ -141,12 +181,18 @@
 }
 @layer base {
   :focus-visible {
-    outline: 3px solid var(--signal);
-    outline-offset: 2px;
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
   h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
     text-wrap: balance;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--luminous) 30%, transparent);
   }
   p {
     text-wrap: pretty;

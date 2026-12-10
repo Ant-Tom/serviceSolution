@@ -6,13 +6,12 @@ import { solutions } from "@/content/site";
 
 const initialState: LeadState = { status: "idle" };
 
-/** Тёмно-красный: читается на жёлтом фоне (контраст около 5:1) */
-const ERROR_CLASS = "font-semibold text-[#8f1c0b]";
+const ERROR_CLASS = "font-medium text-error-on-band";
 
 const PRIVACY_URL = "https://ur-gk.ru/include/licenses_detail.php";
 
 const inputClass =
-  "w-full rounded-sm border border-ink/25 bg-white px-3 py-2.5 text-base text-ink placeholder:text-ink/40 focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ink aria-invalid:border-[#8f1c0b] aria-invalid:border-2";
+  "w-full rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-3 text-base text-band-foreground placeholder:text-band-muted/70 focus-visible:border-luminous focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-luminous aria-invalid:border-error-on-band [&>option]:bg-band";
 
 export function LeadForm({ defaultSolution = "" }: { defaultSolution?: string }) {
   const [state, action, pending] = useActionState(submitLead, initialState);
@@ -20,9 +19,9 @@ export function LeadForm({ defaultSolution = "" }: { defaultSolution?: string })
 
   if (state.status === "success") {
     return (
-      <div role="status" className="rounded-sm bg-ink p-6 text-white">
-        <p className="text-xl font-semibold">Заявка отправлена</p>
-        <p className="mt-2 text-white/75">Инженер перезвонит в рабочее время.</p>
+      <div role="status" className="rounded-2xl border border-white/15 bg-white/[0.06] p-8">
+        <p className="font-heading text-2xl font-semibold">Заявка отправлена</p>
+        <p className="mt-2 text-band-muted">Инженер перезвонит в рабочее время.</p>
       </div>
     );
   }
@@ -70,7 +69,7 @@ export function LeadForm({ defaultSolution = "" }: { defaultSolution?: string })
 
       <div>
         <label htmlFor={`${id}-email`} className="mb-1 block text-sm font-medium">
-          Почта <span className="font-normal text-ink/60">(необязательно)</span>
+          Почта <span className="font-normal text-band-muted">(необязательно)</span>
         </label>
         <input {...fieldProps("email")} type="email" autoComplete="email" defaultValue={v.email} className={inputClass} />
         {errorText("email")}
@@ -97,7 +96,7 @@ export function LeadForm({ defaultSolution = "" }: { defaultSolution?: string })
 
       <div className="sm:col-span-2">
         <label htmlFor={`${id}-comment`} className="mb-1 block text-sm font-medium">
-          Задача <span className="font-normal text-ink/60">(необязательно)</span>
+          Задача <span className="font-normal text-band-muted">(необязательно)</span>
         </label>
         <textarea
           id={`${id}-comment`}
@@ -123,11 +122,11 @@ export function LeadForm({ defaultSolution = "" }: { defaultSolution?: string })
             {...fieldProps("consent")}
             type="checkbox"
             defaultChecked={v.consent === "on"}
-            className="mt-0.5 size-5 shrink-0 accent-ink"
+            className="mt-0.5 size-5 shrink-0 accent-[var(--cta)]"
           />
-          <span>
+          <span className="text-band-muted">
             Согласен на обработку персональных данных по{" "}
-            <a href={PRIVACY_URL} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+            <a href={PRIVACY_URL} target="_blank" rel="noreferrer" className="underline decoration-band-muted underline-offset-2 hover:decoration-band-foreground">
               политике конфиденциальности
             </a>
           </span>
@@ -139,7 +138,7 @@ export function LeadForm({ defaultSolution = "" }: { defaultSolution?: string })
         <button
           type="submit"
           disabled={pending}
-          className="rounded-sm bg-ink px-6 py-3 font-semibold text-white hover:bg-ink-2 disabled:opacity-60"
+          className="rounded-full bg-cta px-7 py-3.5 font-semibold text-cta-foreground hover:bg-cta-hover disabled:opacity-60"
         >
           {pending ? "Отправляем…" : "Отправить заявку"}
         </button>

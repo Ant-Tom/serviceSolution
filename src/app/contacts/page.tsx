@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { ContactBand, Container, PageIntro } from "@/components/sections";
+import { ContactBand, Container, linkClass, PageIntro } from "@/components/sections";
 import { JsonLd, organizationLd } from "@/components/json-ld";
 import { company } from "@/content/site";
 
@@ -32,7 +32,7 @@ export default function ContactsPage() {
               <dt className="text-muted-foreground">{r.label}</dt>
               <dd className="text-xl font-medium">
                 {r.href ? (
-                  <a href={r.href} className="underline decoration-signal decoration-2 underline-offset-4">
+                  <a href={r.href} className={linkClass}>
                     {r.value}
                   </a>
                 ) : (

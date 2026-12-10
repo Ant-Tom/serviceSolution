@@ -38,11 +38,11 @@ export default function CompanyPage() {
         </ol>
       </Container>
 
-      <section className="bg-white">
+      <section className="border-y border-border bg-card">
         <Container className="grid gap-12 py-16 md:grid-cols-2">
           <div>
             <h2 className="mb-6 text-3xl font-semibold">История</h2>
-            <ol className="space-y-6 border-l-2 border-signal pl-6">
+            <ol className="space-y-6 border-l-2 border-luminous pl-6">
               {milestones.map((m) => (
                 <li key={m.year}>
                   <span className="text-2xl font-semibold tabular-nums">{m.year}</span>

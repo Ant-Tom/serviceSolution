@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ContactBand, Container, PageIntro } from "@/components/sections";
 import { JsonLd, organizationId } from "@/components/json-ld";
+import { SolutionIcon } from "@/components/solution-icon";
 import { groups, solutions } from "@/content/site";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
@@ -28,7 +29,7 @@ export async function generateMetadata(props: PageProps<"/solutions/[slug]">): P
 
 export default function SolutionPage(props: PageProps<"/solutions/[slug]">) {
   return (
-    <Suspense fallback={<section className="min-h-[60vh] bg-ink" />}>
+    <Suspense fallback={<section className="min-h-[60vh]" />}>
       <SolutionContent params={props.params} />
     </Suspense>
   );
@@ -74,27 +75,30 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
 
       <Container className="grid gap-14 py-16 md:grid-cols-[1fr_18rem]">
         <section>
-          <h2 className="mb-6 text-2xl font-semibold">Что делаем</h2>
+          <h2 className="mb-6 text-2xl">Что делаем</h2>
           <ul className="divide-y divide-border border-y border-border">
             {solution.services.map((service) => (
               <li key={service} className="flex gap-4 py-4 text-lg">
-                <span aria-hidden="true" className="mt-2.5 size-2 shrink-0 bg-signal" />
+                <span aria-hidden="true" className="mt-2.5 size-2 shrink-0 rounded-full bg-luminous" />
                 {service}
               </li>
             ))}
           </ul>
         </section>
 
-        <aside>
-          <h2 className="mb-1 font-semibold">{groups[solution.group].title}</h2>
-          <p className="mb-4 text-sm text-muted-foreground">Часто заказывают вместе</p>
-          <ul className="space-y-2">
+        <aside className="h-fit rounded-2xl border border-border bg-card p-6">
+          <h2 className="text-lg">{groups[solution.group].title}</h2>
+          <p className="mt-1 mb-5 text-sm text-muted-foreground">Часто заказывают вместе</p>
+          <ul className="space-y-1">
             {related.map((s) => (
               <li key={s.slug}>
                 <Link
                   href={`/solutions/${s.slug}/`}
-                  className="font-medium underline decoration-signal decoration-2 underline-offset-4"
+                  className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-2 font-medium hover:bg-secondary"
                 >
+                  <span className="grid size-9 place-items-center rounded-lg bg-secondary text-luminous">
+                    <SolutionIcon slug={s.slug} className="size-[18px]" />
+                  </span>
                   {s.title}
                 </Link>
               </li>

@@ -5,12 +5,12 @@ import { company } from "@/content/site";
 
 export const ogSize = { width: 1200, height: 630 };
 
-const fontDir = join(process.cwd(), "node_modules/@fontsource/onest/files");
+const fontDir = join(process.cwd(), "node_modules/@fontsource/geologica/files");
 
-/** Картинка для соцсетей и мессенджеров: графитовый фон, сигнальная полоса, заголовок. */
+/** Картинка для соцсетей и мессенджеров: ночной синий фон, полоса Luminous Blue, заголовок. */
 const [cyr, lat] = await Promise.all([
-  readFile(join(fontDir, "onest-cyrillic-600-normal.woff")),
-  readFile(join(fontDir, "onest-latin-600-normal.woff")),
+  readFile(join(fontDir, "geologica-cyrillic-600-normal.woff")),
+  readFile(join(fontDir, "geologica-latin-600-normal.woff")),
 ]);
 
 export function renderOgImage(title: string, subtitle: string) {
@@ -23,11 +23,11 @@ export function renderOgImage(title: string, subtitle: string) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#14232b",
+          background: "#0e1a2b",
           color: "#ffffff",
           padding: "64px 72px",
-          fontFamily: "Onest",
-          borderBottom: "24px solid #f5c400",
+          fontFamily: "Geologica",
+          borderBottom: "24px solid #3d6fe0",
         }}
       >
         <div style={{ display: "flex", fontSize: 30, color: "rgba(255,255,255,0.7)" }}>{company.fullName}</div>
@@ -35,14 +35,14 @@ export function renderOgImage(title: string, subtitle: string) {
           <div style={{ fontSize: 72, lineHeight: 1.05, letterSpacing: "-0.02em", maxWidth: 1000 }}>{title}</div>
           <div style={{ fontSize: 30, color: "rgba(255,255,255,0.7)", maxWidth: 950 }}>{subtitle}</div>
         </div>
-        <div style={{ display: "flex", fontSize: 30, color: "#f5c400" }}>{company.phone}</div>
+        <div style={{ display: "flex", fontSize: 30, color: "#ff7a40" }}>{company.phone}</div>
       </div>
     ),
     {
       ...ogSize,
       fonts: [
-        { name: "Onest", data: cyr, weight: 600, style: "normal" },
-        { name: "Onest", data: lat, weight: 600, style: "normal" },
+        { name: "Geologica", data: cyr, weight: 600, style: "normal" },
+        { name: "Geologica", data: lat, weight: 600, style: "normal" },
       ],
     },
   );

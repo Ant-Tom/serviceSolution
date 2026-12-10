@@ -1,13 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Onest } from "next/font/google";
+import { Geologica, Golos_Text } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { ThemeProvider } from "@/components/theme-provider";
 import { company } from "@/content/site";
 import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
-const onest = Onest({
-  variable: "--font-onest",
+const geologica = Geologica({
+  variable: "--font-geologica",
+  subsets: ["latin", "cyrillic"],
+  // Без weight подключается вариативный шрифт: один файл на все начертания
+});
+
+const golos = Golos_Text({
+  variable: "--font-golos",
   subsets: ["latin", "cyrillic"],
 });
 
@@ -35,16 +42,30 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#14232b",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f6fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1524" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ru" className={`${onest.variable} h-full antialiased`}>
+    // suppressHydrationWarning: next-themes ставит класс темы до гидрации, чтобы страница не мигала
+    <html lang="ru" suppressHydrationWarning className={`${geologica.variable} ${golos.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
+        <ThemeProvider>
+          <a
+            href="#main"
+            className="sr-only z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          >
+            Перейти к содержимому
+          </a>
+          <SiteHeader />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -9,11 +9,11 @@ type Layer = "camera" | "access" | "fire" | "network" | "phone";
 const layerSolutions = solutions.filter((s) => s.layer) as (typeof solutions[number] & { layer: Layer })[];
 
 const LAYER_COLOR: Record<Layer, string> = {
-  camera: "var(--signal)",
-  access: "var(--signal)",
-  fire: "#ff6a4d",
-  network: "#7fd3ff",
-  phone: "#c7d3d9",
+  camera: "var(--layer-camera)",
+  access: "var(--layer-access)",
+  fire: "var(--layer-fire)",
+  network: "var(--layer-network)",
+  phone: "var(--layer-phone)",
 };
 
 /** Поэтажный план условного объекта: каждая система — свой слой. */
@@ -29,22 +29,22 @@ export function FloorPlan() {
   });
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_15rem] lg:items-start">
+    <div className="grid gap-6 lg:grid-cols-[1fr_17rem] lg:items-start">
       <svg
         viewBox="0 0 640 440"
-        className="h-auto w-full"
+        className="h-auto w-full rounded-2xl border border-border bg-[var(--plan-bg)]"
         role="img"
         aria-label="План объекта: камеры, контроль доступа, пожарные датчики, сеть и телефония"
       >
         <defs>
           <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
+            <path d="M20 0H0V20" fill="none" stroke="var(--plan-grid)" strokeWidth="1" />
           </pattern>
         </defs>
         <rect width="640" height="440" fill="url(#grid)" />
 
         {/* Стены */}
-        <g fill="none" stroke="rgba(255,255,255,0.75)" strokeLinecap="square">
+        <g fill="none" stroke="var(--plan-wall)" strokeLinecap="square">
           <path strokeWidth="5" d="M20 20H620V420H410M350 420H20V20" />
           <path
             strokeWidth="3"
@@ -53,7 +53,7 @@ export function FloorPlan() {
         </g>
 
         {/* Подписи помещений */}
-        <g fill="rgba(255,255,255,0.45)" fontSize="12" fontFamily="inherit">
+        <g fill="var(--plan-label)" fontSize="12" fontFamily="inherit">
           <text x="34" y="228">Офис</text>
           <text x="374" y="148">Переговорная</text>
           <text x="514" y="148">Серверная</text>
@@ -72,7 +72,7 @@ export function FloorPlan() {
             { x: 340, y: 300, r: 60 },
           ].map((c, i) => (
             <g key={i} transform={`translate(${c.x} ${c.y}) rotate(${c.r})`}>
-              <path d="M0 0L110 -38A118 118 0 0 1 110 38Z" fill={LAYER_COLOR.camera} fillOpacity="0.1" />
+              <path d="M0 0L110 -38A118 118 0 0 1 110 38Z" fill={LAYER_COLOR.camera} fillOpacity="0.12" />
               <rect x="-2" y="-6" width="16" height="12" rx="2" fill={LAYER_COLOR.camera} />
             </g>
           ))}
@@ -130,7 +130,7 @@ export function FloorPlan() {
         </g>
       </svg>
 
-      <ul className="grid gap-1 sm:grid-cols-2 lg:grid-cols-1" onMouseLeave={() => setActive(null)}>
+      <ul className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-1" onMouseLeave={() => setActive(null)}>
         {layerSolutions.map((s) => (
           <li key={s.slug}>
             <Link
@@ -138,7 +138,9 @@ export function FloorPlan() {
               onMouseEnter={() => setActive(s.layer)}
               onFocus={() => setActive(s.layer)}
               onBlur={() => setActive(null)}
-              className="flex items-start gap-3 rounded-sm px-3 py-2.5 text-white/80 hover:bg-white/5 hover:text-white"
+              className={`flex items-start gap-3 rounded-xl border px-3.5 py-3 ${
+                active === s.layer ? "border-border bg-card shadow-sm" : "border-transparent hover:border-border hover:bg-card"
+              }`}
             >
               <span
                 aria-hidden="true"
@@ -146,8 +148,8 @@ export function FloorPlan() {
                 style={{ background: LAYER_COLOR[s.layer] }}
               />
               <span>
-                <span className="block font-medium text-white">{s.title}</span>
-                <span className="block text-sm text-white/55">{s.short}</span>
+                <span className="block font-medium">{s.title}</span>
+                <span className="block text-sm text-muted-foreground">{s.short}</span>
               </span>
             </Link>
           </li>

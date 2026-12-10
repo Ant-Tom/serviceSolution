@@ -1,12 +1,12 @@
-/** Временный логотип: знак «узел сети» и название. Замените на фирменный SVG. */
+/** Временный логотип: знак и название. Замените на фирменный SVG. */
 export function Logo() {
   return (
     <span className="flex items-center gap-2.5">
-      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-        <rect x="1" y="1" width="26" height="26" rx="3" fill="none" stroke="currentColor" strokeWidth="2" />
-        <path d="M7 20V8h7v12h7V8" fill="none" stroke="var(--signal)" strokeWidth="2.5" strokeLinejoin="round" />
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="var(--luminous)" />
+        <path d="M9 23V9h7v14h7V9" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinejoin="round" />
       </svg>
-      <span className="text-[17px] leading-none font-semibold tracking-tight">Умные решения</span>
+      <span className="font-heading text-[17px] leading-none font-semibold tracking-tight">Умные решения</span>
     </span>
   );
 }
