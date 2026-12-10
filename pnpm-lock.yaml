@@ -194,6 +194,9 @@ importers:
         specifier: ^1.4.0
         version: 1.4.0
     devDependencies:
+      '@fontsource/onest':
+        specifier: ^5.3.2
+        version: 5.3.2
       '@tailwindcss/turbopack':
         specifier: 4.3.3
         version: 4.3.3
@@ -450,6 +453,9 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@fontsource/onest@5.3.2':
+    resolution: {integrity: sha512-71KtKtNMC+9uKX7A6y4pOnfO9SKfiIb7zpOpTFme1ZnTo3V2kxgMrsw990kAogutUBUqW0kntA59ruDl/0z2pw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -3163,6 +3169,8 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
 
   '@floating-ui/utils@0.2.12': {}
+
+  '@fontsource/onest@5.3.2': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

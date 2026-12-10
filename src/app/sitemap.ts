@@ -1,0 +1,15 @@
+import type { MetadataRoute } from "next";
+import { solutions } from "@/content/site";
+import { absoluteUrl } from "@/lib/seo";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const pages: { path: string; priority: number }[] = [
+    { path: "/", priority: 1 },
+    { path: "/solutions/", priority: 0.9 },
+    ...solutions.map((s) => ({ path: `/solutions/${s.slug}/`, priority: 0.8 })),
+    { path: "/projects/", priority: 0.6 },
+    { path: "/company/", priority: 0.6 },
+    { path: "/contacts/", priority: 0.7 },
+  ];
+  return pages.map(({ path, priority }) => ({ url: absoluteUrl(path), priority }));
+}

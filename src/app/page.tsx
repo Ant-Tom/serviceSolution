@@ -1,11 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { FloorPlan } from "@/components/floor-plan";
 import { ContactBand, Container, ProjectList, SolutionGroups } from "@/components/sections";
+import { JsonLd, organizationLd } from "@/components/json-ld";
 import { company, partners, statuses } from "@/content/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={organizationLd} />
       <section className="bg-ink text-white">
         <Container className="pt-14 pb-16 sm:pt-20">
           <div className="grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-end">
@@ -24,7 +31,7 @@ export default function Home() {
                   Заказать обследование
                 </Link>
                 <Link
-                  href="/solutions"
+                  href="/solutions/"
                   className="rounded-sm border border-white/30 px-5 py-3 font-semibold hover:border-white"
                 >
                   Все решения
@@ -55,7 +62,7 @@ export default function Home() {
         <Container className="py-20">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <h2 className="text-3xl font-semibold sm:text-4xl">Выполненные проекты</h2>
-            <Link href="/projects" className="font-medium underline decoration-signal decoration-2 underline-offset-4">
+            <Link href="/projects/" className="font-medium underline decoration-signal decoration-2 underline-offset-4">
               Все проекты
             </Link>
           </div>
@@ -73,7 +80,7 @@ export default function Home() {
               обслуживаем систему после запуска.
             </p>
             <Link
-              href="/company"
+              href="/company/"
               className="mt-6 inline-block font-medium underline decoration-signal decoration-2 underline-offset-4"
             >
               О компании

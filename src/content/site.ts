@@ -1,4 +1,5 @@
 // Контент сайта. Факты взяты с ur-gk.ru, описания написаны заново.
+// Адреса (slug) решений совпадают со старым сайтом, чтобы не потерять позиции в поиске.
 
 export const company = {
   name: "Умные решения",
@@ -77,7 +78,7 @@ export const solutions: Solution[] = [
     ],
   },
   {
-    slug: "ops",
+    slug: "okhranno-pozharnaya-signalizatsiya",
     group: "security",
     layer: "fire",
     title: "Охранно-пожарная сигнализация",
@@ -133,7 +134,7 @@ export const solutions: Solution[] = [
     ],
   },
   {
-    slug: "bitrix24",
+    slug: "sovmestnaya-rabota",
     group: "business",
     title: "Битрикс24 и совместная работа",
     short: "Внедрение, документооборот, обучение",
@@ -210,8 +211,8 @@ export const partners = [
 ];
 
 export const nav = [
-  { href: "/solutions", label: "Решения" },
-  { href: "/projects", label: "Проекты" },
-  { href: "/company", label: "О компании" },
-  { href: "/contacts", label: "Контакты" },
+  { href: "/solutions/", label: "Решения" },
+  { href: "/projects/", label: "Проекты" },
+  { href: "/company/", label: "О компании" },
+  { href: "/contacts/", label: "Контакты" },
 ];

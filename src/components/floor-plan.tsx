@@ -134,7 +134,7 @@ export function FloorPlan() {
         {layerSolutions.map((s) => (
           <li key={s.slug}>
             <Link
-              href={`/solutions/${s.slug}`}
+              href={`/solutions/${s.slug}/`}
               onMouseEnter={() => setActive(s.layer)}
               onFocus={() => setActive(s.layer)}
               onBlur={() => setActive(null)}

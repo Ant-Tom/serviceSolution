@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ContactBand, Container, PageIntro } from "@/components/sections";
+import { JsonLd, organizationId } from "@/components/json-ld";
 import { groups, solutions } from "@/content/site";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return solutions.map((s) => ({ slug: s.slug }));
@@ -16,7 +18,12 @@ function findSolution(slug: string) {
 export async function generateMetadata(props: PageProps<"/solutions/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const solution = findSolution(slug);
-  return solution ? { title: solution.title, description: solution.intro } : {};
+  if (!solution) return {};
+  return pageMetadata({
+    title: `${solution.title} в Казани`,
+    description: `${solution.short}. ${solution.intro}`.slice(0, 200),
+    path: `/solutions/${solution.slug}/`,
+  });
 }
 
 export default function SolutionPage(props: PageProps<"/solutions/[slug]">) {
@@ -36,7 +43,32 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
 
   return (
     <>
-      <PageIntro title={solution.title}>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: solution.title,
+          description: solution.intro,
+          url: absoluteUrl(`/solutions/${solution.slug}/`),
+          provider: { "@id": organizationId },
+          areaServed: "Казань",
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: solution.title,
+            itemListElement: solution.services.map((name) => ({
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", name },
+            })),
+          },
+        }}
+      />
+      <PageIntro
+        title={solution.title}
+        crumbs={[
+          { name: "Решения", path: "/solutions/" },
+          { name: solution.title, path: `/solutions/${solution.slug}/` },
+        ]}
+      >
         <p>{solution.intro}</p>
       </PageIntro>
 
@@ -60,7 +92,7 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
             {related.map((s) => (
               <li key={s.slug}>
                 <Link
-                  href={`/solutions/${s.slug}`}
+                  href={`/solutions/${s.slug}/`}
                   className="font-medium underline decoration-signal decoration-2 underline-offset-4"
                 >
                   {s.title}

@@ -17,7 +17,7 @@ export function SiteFooter() {
           <ul className="space-y-1.5 text-sm">
             {solutions.map((s) => (
               <li key={s.slug}>
-                <Link href={`/solutions/${s.slug}`} className="hover:text-white">
+                <Link href={`/solutions/${s.slug}/`} className="hover:text-white">
                   {s.title}
                 </Link>
               </li>

@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ContactBand, Container, PageIntro } from "@/components/sections";
 import { company, milestones, partners, statuses } from "@/content/site";
 
-export const metadata: Metadata = { title: "О компании" };
+export const metadata: Metadata = pageMetadata({
+  title: "О компании",
+  description:
+    "ГК «Умные решения» с 2006 года проектирует, внедряет и обслуживает ИТ-инфраструктуру и системы безопасности. Партнёр Kaspersky, «Кода безопасности», 1С-Битрикс.",
+  path: "/company/",
+});
 
 const work = [
   { title: "Предпроектное обследование", text: "Выезжаем на объект и описываем текущую инфраструктуру." },
@@ -14,7 +20,7 @@ const work = [
 export default function CompanyPage() {
   return (
     <>
-      <PageIntro title={company.fullName}>
+      <PageIntro crumbs={[{ name: "О компании", path: "/company/" }]} title={company.fullName}>
         Команда инженеров и разработчиков из Казани. С {company.since} года проектируем, внедряем и
         обслуживаем ИТ-инфраструктуру и системы безопасности предприятий.
       </PageIntro>

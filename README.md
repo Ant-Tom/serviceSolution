@@ -26,3 +26,12 @@ pnpm dev
 | Имя | Что это |
 |---|---|
 | `BITRIX24_WEBHOOK_URL` | Входящий вебхук Битрикс24 с правом CRM. Без него форма показывает ошибку и просит позвонить. |
+| `NEXT_PUBLIC_SITE_URL` | Адрес сайта для canonical, sitemap и Open Graph. По умолчанию `https://ur-gk.ru`. |
+| `NEXT_PUBLIC_YANDEX_VERIFICATION` | Код подтверждения из Яндекс.Вебмастера. |
+| `NEXT_PUBLIC_GOOGLE_VERIFICATION` | Код подтверждения из Google Search Console. |
+
+## SEO
+
+- Адреса решений и завершающий «/» совпадают со старым сайтом ur-gk.ru. Старые подстраницы, каталог, партнёры и новости перенаправляются (308) на ближайшие новые страницы — правила в `next.config.ts`.
+- `sitemap.xml`, `robots.txt`, `manifest.webmanifest` и картинки Open Graph генерируются из `src/content/site.ts`.
+- Разметка Schema.org: `LocalBusiness` на главной и в контактах, `Service` на страницах решений, `BreadcrumbList` на внутренних страницах.

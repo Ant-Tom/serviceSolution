@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ContactBand, Container, PageIntro } from "@/components/sections";
+import { JsonLd, organizationLd } from "@/components/json-ld";
 import { company } from "@/content/site";
 
-export const metadata: Metadata = { title: "Контакты" };
+export const metadata: Metadata = pageMetadata({
+  title: "Контакты",
+  description:
+    "Телефон +7 (843) 207-25-50, офис в Казани на пр. Ямашева, 37А. Пн–Пт с 8:00 до 18:00. Оставьте заявку на обследование объекта.",
+  path: "/contacts/",
+});
 
 export default function ContactsPage() {
   const rows = [
@@ -14,7 +21,8 @@ export default function ContactsPage() {
 
   return (
     <>
-      <PageIntro title="Контакты">
+      <JsonLd data={organizationLd} />
+      <PageIntro crumbs={[{ name: "Контакты", path: "/contacts/" }]} title="Контакты">
         Позвоните или напишите: инженер уточнит задачу и предложит время для обследования объекта.
       </PageIntro>
       <Container className="py-16">
