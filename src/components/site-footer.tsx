@@ -14,10 +14,10 @@ export function SiteFooter() {
         </div>
         <div>
           <h2 className="mb-3 text-sm text-foreground">Решения</h2>
-          <ul className="space-y-1.5 text-sm">
+          <ul className="space-y-0.5 text-sm">
             {solutions.map((s) => (
               <li key={s.slug}>
-                <Link href={`/solutions/${s.slug}/`} className="hover:text-foreground">
+                <Link href={`/solutions/${s.slug}/`} className="inline-block py-1 transition-colors hover:text-foreground">
                   {s.title}
                 </Link>
               </li>
@@ -30,7 +30,7 @@ export function SiteFooter() {
             <a href={company.phoneHref} className="block font-heading text-lg font-semibold text-foreground tabular-nums">
               {company.phone}
             </a>
-            <a href={`mailto:${company.email}`} className="block hover:text-foreground">
+            <a href={`mailto:${company.email}`} className="block py-1 transition-colors hover:text-foreground">
               {company.email}
             </a>
             <p>{company.address}</p>
@@ -39,7 +39,7 @@ export function SiteFooter() {
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-sm">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="hover:text-foreground">
+                <Link href={item.href} className="inline-block py-1 transition-colors hover:text-foreground">
                   {item.label}
                 </Link>
               </li>

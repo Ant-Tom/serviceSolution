@@ -1,3 +1,4 @@
+import type React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FloorPlan } from "@/components/floor-plan";
@@ -26,7 +27,7 @@ export default function Home() {
             <h1 className="max-w-[15ch] text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-7xl">
               Безопасность, сети и автоматизация для вашего объекта
             </h1>
-            <div className="space-y-7">
+            <div className="rise space-y-7" style={{ "--d": "120ms" } as React.CSSProperties}>
               <p className="text-lg text-muted-foreground">
                 Проектируем, монтируем и обслуживаем инженерные и ИТ-системы предприятий. Работаем с{" "}
                 {company.since} года, офис в Казани.
@@ -34,13 +35,13 @@ export default function Home() {
               <div className="flex flex-wrap gap-3">
                 <Link
                   href="#request"
-                  className="rounded-full bg-cta px-6 py-3.5 font-semibold text-cta-foreground hover:bg-cta-hover"
+                  className="rounded-full bg-cta px-6 py-3.5 font-semibold text-cta-foreground transition-[background-color,scale] hover:bg-cta-hover active:scale-[0.97]"
                 >
                   Заказать обследование
                 </Link>
                 <Link
                   href="/solutions/"
-                  className="rounded-full border border-border bg-card px-6 py-3.5 font-semibold hover:border-luminous"
+                  className="rounded-full border border-border bg-card px-6 py-3.5 font-semibold transition-[border-color,scale] hover:border-luminous active:scale-[0.97]"
                 >
                   Все решения
                 </Link>
@@ -48,7 +49,7 @@ export default function Home() {
             </div>
           </div>
 
-          <dl className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
+          <dl style={{ "--d": "240ms" } as React.CSSProperties} className="rise mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
             {facts.map((f) => (
               <div key={f.label} className="flex flex-col-reverse bg-card px-6 py-5">
                 <dt className="mt-1 text-sm text-muted-foreground">{f.label}</dt>
@@ -65,9 +66,11 @@ export default function Home() {
             <h2 id="plan-title" className="text-2xl sm:text-3xl">
               Все системы объекта на одном плане
             </h2>
-            <p className="text-sm text-muted-foreground">Наведите на систему, чтобы увидеть её на плане</p>
+            <p className="text-sm text-muted-foreground">Выберите систему, чтобы выделить её на плане</p>
           </div>
-          <FloorPlan />
+          <div className="reveal">
+            <FloorPlan />
+          </div>
         </Container>
       </section>
 
@@ -90,7 +93,7 @@ export default function Home() {
       </section>
 
       <section>
-        <Container className="grid gap-12 py-20 md:grid-cols-2">
+        <Container className="reveal grid gap-12 py-20 md:grid-cols-2">
           <div>
             <h2 className="text-3xl sm:text-4xl">Делаем сложное простым</h2>
             <p className="mt-5 max-w-prose text-lg text-muted-foreground">
@@ -118,7 +121,7 @@ export default function Home() {
       <section className="border-t border-border">
         <Container className="py-16">
           <h2 className="mb-6 text-xl">Работаем с оборудованием и ПО</h2>
-          <ul className="flex flex-wrap gap-2">
+          <ul className="reveal flex flex-wrap gap-2">
             {partners.map((p) => (
               <li key={p} className="rounded-full border border-border bg-card px-3.5 py-1.5 text-sm text-muted-foreground">
                 {p}

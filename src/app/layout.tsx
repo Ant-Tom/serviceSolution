@@ -51,7 +51,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: next-themes ставит класс темы до гидрации, чтобы страница не мигала
-    <html lang="ru" suppressHydrationWarning className={`${geologica.variable} ${golos.variable} h-full antialiased`}>
+    <html lang="ru" data-scroll-behavior="smooth" suppressHydrationWarning className={`${geologica.variable} ${golos.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <ThemeProvider>
           <a

@@ -205,3 +205,51 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Отступ под липкую шапку при переходе по якорю и при фокусе с клавиатуры */
+html {
+  scroll-padding-top: 7rem;
+}
+
+/* Анимации только для тех, кто не просил уменьшить движение */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 14px;
+    }
+  }
+
+  /* Появление элементов первого экрана; задержка задаётся через --d */
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* Появление блоков при прокрутке, без JavaScript; старые браузеры просто показывают блок */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+
+  /* Тень у шапки появляется, когда страницу начали прокручивать */
+  @supports (animation-timeline: scroll()) {
+    @keyframes header-lift {
+      to {
+        box-shadow: 0 10px 30px -18px rgb(14 26 43 / 0.35);
+      }
+    }
+    .header-lift {
+      animation: header-lift linear both;
+      animation-timeline: scroll();
+      animation-range: 0 96px;
+    }
+  }
+}

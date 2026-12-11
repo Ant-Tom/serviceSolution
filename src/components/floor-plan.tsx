@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { solutions } from "@/content/site";
 
 type Layer = "camera" | "access" | "fire" | "network" | "phone";
@@ -18,12 +19,15 @@ const LAYER_COLOR: Record<Layer, string> = {
 
 /** Поэтажный план условного объекта: каждая система — свой слой. */
 export function FloorPlan() {
-  const [active, setActive] = useState<Layer | null>(null);
+  // hovered — под курсором или в фокусе; pinned — выбран нажатием (работает и на телефоне)
+  const [hovered, setHovered] = useState<Layer | null>(null);
+  const [pinned, setPinned] = useState<Layer | null>(null);
+  const active = hovered ?? pinned;
 
   const layerProps = (layer: Layer) => ({
     style: {
       opacity: active === null || active === layer ? 1 : 0.12,
-      transition: "opacity 200ms ease",
+      transition: "opacity 250ms ease",
     },
     "data-layer": layer,
   });
@@ -130,30 +134,45 @@ export function FloorPlan() {
         </g>
       </svg>
 
-      <ul className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-1" onMouseLeave={() => setActive(null)}>
-        {layerSolutions.map((s) => (
-          <li key={s.slug}>
-            <Link
-              href={`/solutions/${s.slug}/`}
-              onMouseEnter={() => setActive(s.layer)}
-              onFocus={() => setActive(s.layer)}
-              onBlur={() => setActive(null)}
-              className={`flex items-start gap-3 rounded-xl border px-3.5 py-3 ${
-                active === s.layer ? "border-border bg-card shadow-sm" : "border-transparent hover:border-border hover:bg-card"
+      <ul className="flex flex-wrap gap-1.5 sm:grid sm:grid-cols-2 lg:grid-cols-1" onMouseLeave={() => setHovered(null)}>
+        {layerSolutions.map((s) => {
+          const on = active === s.layer;
+          return (
+            <li
+              key={s.slug}
+              className={`flex rounded-xl border transition-[background-color,border-color,box-shadow] duration-200 ${
+                on ? "border-luminous bg-card shadow-sm sm:border-border" : "border-border hover:bg-card sm:border-transparent sm:hover:border-border"
               }`}
             >
-              <span
-                aria-hidden="true"
-                className="mt-1.5 size-2.5 shrink-0 rounded-full"
-                style={{ background: LAYER_COLOR[s.layer] }}
-              />
-              <span>
-                <span className="block font-medium">{s.title}</span>
-                <span className="block text-sm text-muted-foreground">{s.short}</span>
-              </span>
-            </Link>
-          </li>
-        ))}
+              <button
+                type="button"
+                aria-pressed={pinned === s.layer}
+                onClick={() => setPinned((p) => (p === s.layer ? null : s.layer))}
+                onMouseEnter={() => setHovered(s.layer)}
+                onFocus={() => setHovered(s.layer)}
+                onBlur={() => setHovered(null)}
+                className="flex flex-1 items-start gap-2.5 rounded-xl py-2 pr-1 pl-3 text-left sm:gap-3 sm:py-3 sm:pl-3.5"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`mt-2 size-2.5 sm:mt-1.5 shrink-0 rounded-full transition-transform duration-200 ${on ? "scale-150" : ""}`}
+                  style={{ background: LAYER_COLOR[s.layer] }}
+                />
+                <span>
+                  <span className="block font-medium">{s.title}</span>
+                  <span className="hidden text-sm text-muted-foreground sm:block">{s.short}</span>
+                </span>
+              </button>
+              <Link
+                href={`/solutions/${s.slug}/`}
+                aria-label={`Подробнее: ${s.title}`}
+                className="grid w-9 shrink-0 place-items-center sm:w-11 rounded-xl text-muted-foreground transition-colors hover:text-luminous"
+              >
+                <ArrowUpRight aria-hidden="true" className="size-[18px]" />
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
