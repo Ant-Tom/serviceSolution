@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { MARK_VIEWBOX, markParts } from "@/components/brand-mark-paths";
+import { MarkSvg } from "@/components/brand-mark";
 import { company } from "@/content/site";
 
 export const ogSize = { width: 1200, height: 630 };
@@ -32,11 +32,7 @@ export function renderOgImage(title: string, subtitle: string) {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 30, color: "rgba(255,255,255,0.8)" }}>
-          <svg width="55" height="60" viewBox={MARK_VIEWBOX}>
-            {markParts.map((p) => (
-              <path key={p.name} d={p.d} fill={p.fill} />
-            ))}
-          </svg>
+          <MarkSvg idPrefix="og" width={53} height={60} />
           {company.fullName}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>

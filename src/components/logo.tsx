@@ -1,17 +1,8 @@
-import { MARK_VIEWBOX, markParts } from "@/components/brand-mark-paths";
+import { BrandMark } from "@/components/brand-mark";
 
-/** Фирменный знак: четыре цветных сегмента, сложенных в шестигранник. */
-export function BrandMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox={MARK_VIEWBOX} className={className} aria-hidden="true">
-      {markParts.map((p) => (
-        <path key={p.name} d={p.d} fill={p.fill} />
-      ))}
-    </svg>
-  );
-}
+export { BrandMark };
 
-/** Логотип для шапки: знак и название. Название берёт цвет текста, поэтому видно в обеих темах. */
+/** Логотип для шапки и подвала: знак и название. Название берёт цвет текста, поэтому видно в обеих темах. */
 export function Logo() {
   return (
     <span className="flex items-center gap-2.5">
