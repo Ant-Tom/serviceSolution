@@ -76,8 +76,10 @@ export function FloorPlan() {
             { x: 340, y: 300, r: 60 },
           ].map((c, i) => (
             <g key={i} transform={`translate(${c.x} ${c.y}) rotate(${c.r})`}>
-              <path d="M0 0L110 -38A118 118 0 0 1 110 38Z" fill={LAYER_COLOR.camera} fillOpacity="0.12" />
-              <rect x="-2" y="-6" width="16" height="12" rx="2" fill={LAYER_COLOR.camera} />
+              <g className="plan-cam" style={{ animationDelay: `${i * -1.3}s` }}>
+                <path d="M0 0L110 -38A118 118 0 0 1 110 38Z" fill={LAYER_COLOR.camera} fillOpacity="0.12" />
+                <rect x="-2" y="-6" width="16" height="12" rx="2" fill={LAYER_COLOR.camera} />
+              </g>
             </g>
           ))}
         </g>
@@ -86,10 +88,10 @@ export function FloorPlan() {
         <g {...layerProps("access")} fill={LAYER_COLOR.access}>
           <rect x="356" y="410" width="10" height="20" />
           <rect x="394" y="410" width="10" height="20" />
-          <path d="M366 420H394" stroke={LAYER_COLOR.access} strokeWidth="3" />
-          <rect x="506" y="94" width="10" height="10" />
-          <rect x="136" y="296" width="10" height="10" />
-          <rect x="406" y="296" width="10" height="10" />
+          <path className="plan-gate" d="M366 420H394" stroke={LAYER_COLOR.access} strokeWidth="3" />
+          <rect className="plan-blink" style={{ animationDelay: "-0.4s" }} x="506" y="94" width="10" height="10" />
+          <rect className="plan-blink" style={{ animationDelay: "-1.6s" }} x="136" y="296" width="10" height="10" />
+          <rect className="plan-blink" style={{ animationDelay: "-2.5s" }} x="406" y="296" width="10" height="10" />
         </g>
 
         {/* Пожарная сигнализация: дымовые датчики */}
@@ -97,10 +99,17 @@ export function FloorPlan() {
           {[
             [100, 80], [250, 80], [100, 180], [250, 180], [430, 70], [560, 60],
             [160, 350], [380, 350], [540, 350], [250, 265], [480, 265],
-          ].map(([x, y]) => (
+          ].map(([x, y], i) => (
             <g key={`${x}-${y}`}>
               <circle cx={x} cy={y} r="8" />
-              <circle cx={x} cy={y} r="2.5" fill={LAYER_COLOR.fire} />
+              <circle
+                className="plan-led"
+                style={{ animationDelay: `${(i * 0.37) % 3}s` }}
+                cx={x}
+                cy={y}
+                r="2.5"
+                fill={LAYER_COLOR.fire}
+              />
             </g>
           ))}
         </g>
@@ -108,18 +117,31 @@ export function FloorPlan() {
         {/* Сеть: стойка, трассы СКС и точки Wi-Fi */}
         <g {...layerProps("network")} stroke={LAYER_COLOR.network} fill="none">
           <rect x="580" y="36" width="24" height="44" fill={LAYER_COLOR.network} fillOpacity="0.25" strokeWidth="2" />
+          {[44, 54, 64].map((y, i) => (
+            <circle
+              key={y}
+              className="plan-blink"
+              style={{ animationDelay: `${i * -0.5}s`, animationDuration: "1.1s" }}
+              cx="597"
+              cy={y}
+              r="1.8"
+              fill={LAYER_COLOR.network}
+              stroke="none"
+            />
+          ))}
           <path
+            className="plan-flow"
             strokeWidth="1.5"
             strokeDasharray="5 4"
             d="M580 58H470V265H40 M180 265V130 M470 110H430 M380 265V340 M540 265V340 M160 265V340"
           />
           {[
             [180, 130], [430, 110], [380, 340], [540, 340], [160, 340],
-          ].map(([x, y]) => (
-            <g key={`${x}-${y}`} strokeWidth="2">
+          ].map(([x, y], i) => (
+            <g key={`${x}-${y}`} strokeWidth="2" style={{ ["--d" as string]: `${i * 0.35}s` }}>
               <circle cx={x} cy={y} r="5" fill={LAYER_COLOR.network} />
-              <path d={`M${x - 10} ${y - 9}a14 14 0 0 1 20 0`} />
-              <path d={`M${x - 15} ${y - 14}a21 21 0 0 1 30 0`} />
+              <path className="plan-wave" d={`M${x - 10} ${y - 9}a14 14 0 0 1 20 0`} />
+              <path className="plan-wave plan-wave-2" d={`M${x - 15} ${y - 14}a21 21 0 0 1 30 0`} />
             </g>
           ))}
         </g>
@@ -131,6 +153,11 @@ export function FloorPlan() {
           ].map(([x, y]) => (
             <rect key={`${x}-${y}`} x={x} y={y} width="12" height="9" rx="2" />
           ))}
+        </g>
+        {/* Посетитель: проходит через турникет, его ведут камеры */}
+        <g className="plan-visitor" aria-hidden="true">
+          <circle r="7" fill="var(--cta)" fillOpacity="0.25" />
+          <circle r="4" fill="var(--cta)" />
         </g>
       </svg>
 

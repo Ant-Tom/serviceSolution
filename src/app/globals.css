@@ -253,3 +253,81 @@ html {
     }
   }
 }
+
+/* Живой план объекта на главной: только если посетитель не просил уменьшить движение */
+@media (prefers-reduced-motion: no-preference) {
+  .plan-cam {
+    transform-box: fill-box;
+    transform-origin: 0% 50%;
+    animation: plan-sweep 7s ease-in-out infinite;
+  }
+  @keyframes plan-sweep {
+    0%, 100% { rotate: -14deg; }
+    50% { rotate: 14deg; }
+  }
+
+  .plan-flow {
+    animation: plan-flow 1.4s linear infinite;
+  }
+  @keyframes plan-flow {
+    to { stroke-dashoffset: -18; }
+  }
+
+  .plan-wave {
+    animation: plan-wave 2.4s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+  .plan-wave-2 {
+    animation-delay: calc(var(--d, 0s) + 0.3s);
+  }
+  @keyframes plan-wave {
+    0%, 100% { opacity: 0.25; }
+    40% { opacity: 1; }
+  }
+
+  .plan-led {
+    animation: plan-led 3s steps(1) infinite;
+  }
+  @keyframes plan-led {
+    0%, 90% { opacity: 1; }
+    92%, 100% { opacity: 0.15; }
+  }
+
+  .plan-blink {
+    animation: plan-blink 3s ease-in-out infinite;
+  }
+  @keyframes plan-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  /* Турникет открывается, когда к нему подходит посетитель (цикл 12 с) */
+  .plan-gate {
+    transform-box: fill-box;
+    transform-origin: 0% 50%;
+    animation: plan-gate 12s ease-in-out infinite;
+  }
+  @keyframes plan-gate {
+    0%, 8%, 26%, 100% { rotate: 0deg; }
+    12%, 22% { rotate: -75deg; }
+  }
+
+  .plan-visitor {
+    offset-path: path("M380 452V265H200V150");
+    offset-rotate: 0deg;
+    animation: plan-walk 12s linear infinite;
+  }
+  @keyframes plan-walk {
+    0% { offset-distance: 0%; opacity: 0; }
+    3% { opacity: 1; }
+    /* подходит к турникету и ждёт, пока он откроется */
+    6%, 13% { offset-distance: 2.5%; }
+    70% { offset-distance: 100%; opacity: 1; }
+    76%, 100% { offset-distance: 100%; opacity: 0; }
+  }
+}
+
+/* Без анимаций посетителя на плане не показываем */
+@media (prefers-reduced-motion: reduce) {
+  .plan-visitor { display: none; }
+}
