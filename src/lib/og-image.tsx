@@ -1,13 +1,14 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { MARK_VIEWBOX, markParts } from "@/components/brand-mark-paths";
 import { company } from "@/content/site";
 
 export const ogSize = { width: 1200, height: 630 };
 
 const fontDir = join(process.cwd(), "node_modules/@fontsource/geologica/files");
 
-/** Картинка для соцсетей и мессенджеров: ночной синий фон, полоса Luminous Blue, заголовок. */
+/** Картинка для соцсетей и мессенджеров: ночной синий фон, фирменный знак, заголовок. */
 const [cyr, lat] = await Promise.all([
   readFile(join(fontDir, "geologica-cyrillic-600-normal.woff")),
   readFile(join(fontDir, "geologica-latin-600-normal.woff")),
@@ -30,7 +31,14 @@ export function renderOgImage(title: string, subtitle: string) {
           borderBottom: "24px solid #3d6fe0",
         }}
       >
-        <div style={{ display: "flex", fontSize: 30, color: "rgba(255,255,255,0.7)" }}>{company.fullName}</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 30, color: "rgba(255,255,255,0.8)" }}>
+          <svg width="55" height="60" viewBox={MARK_VIEWBOX}>
+            {markParts.map((p) => (
+              <path key={p.name} d={p.d} fill={p.fill} />
+            ))}
+          </svg>
+          {company.fullName}
+        </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 72, lineHeight: 1.05, letterSpacing: "-0.02em", maxWidth: 1000 }}>{title}</div>
           <div style={{ fontSize: 30, color: "rgba(255,255,255,0.7)", maxWidth: 950 }}>{subtitle}</div>
