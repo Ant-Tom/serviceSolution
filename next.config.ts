@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { projects } from "./src/content/projects";
 
 /** Разделы решений, которые были на старом сайте ur-gk.ru с теми же адресами. */
 const solutionSections = [
@@ -37,7 +38,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       })),
       { source: "/catalog/:path*", destination: "/solutions/sovmestnaya-rabota/", permanent: true },
-      { source: "/projects/:path+", destination: "/projects/", permanent: true },
+      // Проекты старого сайта: /projects/<раздел>/<проект>/ → /projects/<проект>/
+      ...projects.map((p) => ({ source: p.oldPath, destination: `/projects/${p.slug}/`, permanent: true })),
+      ...["kommunikatsii", "sistemy-fizicheskoj-bezopasnosti", "sistemy-zashchity-informacii"].map((section) => ({
+        source: `/projects/${section}/:rest*`,
+        destination: "/projects/",
+        permanent: true,
+      })),
       { source: "/company/:path+", destination: "/company/", permanent: true },
       { source: "/partners/:path*", destination: "/company/", permanent: true },
       { source: "/info/:path*", destination: "/", permanent: true },

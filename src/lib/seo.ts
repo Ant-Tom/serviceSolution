@@ -11,11 +11,14 @@ export function pageMetadata({
   title,
   description,
   path,
+  image,
 }: {
   title: string;
   description: string;
   /** Путь с «/» на конце, например /solutions/skud/ */
   path: string;
+  /** Своя картинка для соцсетей; без неё берётся opengraph-image раздела. */
+  image?: { src: string; width: number; height: number };
 }): Metadata {
   return {
     title,
@@ -25,6 +28,7 @@ export function pageMetadata({
       title: `${title} — ${company.fullName}`,
       description,
       url: path,
+      ...(image && { images: [{ url: image.src, width: image.width, height: image.height }] }),
     },
   };
 }

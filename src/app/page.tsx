@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FloorPlan } from "@/components/floor-plan";
 import { JsonLd, organizationLd } from "@/components/json-ld";
-import { ContactBand, Container, linkClass, ProjectList, SectionHeading, SolutionGroups } from "@/components/sections";
+import { ContactBand, Container, linkClass, SectionHeading, SolutionGroups } from "@/components/sections";
+import { ProjectGrid } from "@/components/project-card";
+import { projects } from "@/content/projects";
 import { company, partners, statuses } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -81,14 +83,14 @@ export default function Home() {
         </Container>
       </section>
 
-      <section className="border-y border-border bg-card">
+      <section className="border-y border-border bg-secondary/40">
         <Container className="py-20">
           <SectionHeading title="Выполненные проекты">
             <Link href="/projects/" className={linkClass}>
               Все проекты
             </Link>
           </SectionHeading>
-          <ProjectList />
+          <ProjectGrid items={projects.filter((p) => p.featured)} />
         </Container>
       </section>
 

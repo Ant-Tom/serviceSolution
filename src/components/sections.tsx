@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { breadcrumbLd, JsonLd, type Crumb } from "@/components/json-ld";
 import { LeadForm } from "@/components/lead-form";
 import { SolutionIcon } from "@/components/solution-icon";
-import { company, groups, projects, solutions, type GroupId } from "@/content/site";
+import { company, groups, solutions, type GroupId } from "@/content/site";
 
 export function Container({ className = "", children }: { className?: string; children: React.ReactNode }) {
   return <div className={`mx-auto max-w-7xl px-5 sm:px-8 ${className}`}>{children}</div>;
@@ -99,19 +99,6 @@ export function SolutionGroups() {
         </div>
       ))}
     </div>
-  );
-}
-
-export function ProjectList() {
-  return (
-    <ul className="divide-y divide-border border-y border-border">
-      {projects.map((p) => (
-        <li key={p.title} className="reveal grid gap-1 py-5 sm:grid-cols-[14rem_1fr] sm:gap-8">
-          <span className="text-sm text-muted-foreground">{p.category}</span>
-          <span className="font-heading text-lg font-medium">{p.title}</span>
-        </li>
-      ))}
-    </ul>
   );
 }
 
