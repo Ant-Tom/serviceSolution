@@ -3,6 +3,9 @@ import { solutions } from "@/content/site";
 import { projects } from "@/content/projects";
 import { absoluteUrl } from "@/lib/seo";
 
+// Файл собирается один раз при сборке сайта
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { path: string; priority: number }[] = [
     { path: "/", priority: 1 },

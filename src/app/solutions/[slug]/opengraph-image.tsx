@@ -1,6 +1,9 @@
 import { solutions } from "@/content/site";
 import { ogSize, renderOgImage } from "@/lib/og-image";
 
+// Файл собирается один раз при сборке сайта
+export const dynamic = "force-static";
+
 export const size = ogSize;
 export const contentType = "image/png";
 

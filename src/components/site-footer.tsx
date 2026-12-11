@@ -49,15 +49,10 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-border">
         <p className="mx-auto max-w-7xl px-5 py-5 text-xs sm:px-8">
-          © {company.since}–<CurrentYear /> {company.fullName}
+          © {company.since}–{process.env.BUILD_YEAR} {company.fullName}
         </p>
       </div>
     </footer>
   );
 }
 
-/** Год кэшируется вместе со страницей и обновляется при пересборке кэша. */
-async function CurrentYear() {
-  "use cache";
-  return new Date().getFullYear();
-}
