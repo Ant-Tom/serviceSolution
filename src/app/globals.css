@@ -331,3 +331,72 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .plan-visitor { display: none; }
 }
+
+/* Схема потока данных на страницах направлений: линия-кабель между этапами */
+.flow-track {
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: calc(1.5rem - 1px);
+  width: 2px;
+  --flow-line: color-mix(in srgb, var(--luminous) 55%, transparent);
+  background: repeating-linear-gradient(to bottom, var(--flow-line) 0 6px, transparent 6px 12px);
+}
+.flow-packet {
+  display: none;
+}
+@media (min-width: 64rem) {
+  .flow-track {
+    top: calc(1.5rem - 1px);
+    bottom: auto;
+    left: 1.5rem;
+    /* до центра последнего кружка */
+    right: calc((100% - (var(--n) - 1) * 1.5rem) / var(--n) - 1.5rem);
+    width: auto;
+    height: 2px;
+    background: repeating-linear-gradient(to right, var(--flow-line) 0 6px, transparent 6px 12px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow-track {
+    animation: flow-dash-y 0.9s linear infinite;
+  }
+  .flow-packet {
+    display: block;
+    position: absolute;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 999px;
+    background: var(--cta);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--cta) 25%, transparent);
+    animation: flow-packet-y 4.4s ease-in-out infinite;
+  }
+  @keyframes flow-dash-y {
+    to { background-position: 0 12px; }
+  }
+  @keyframes flow-packet-y {
+    0% { top: 0%; opacity: 0; }
+    8%, 92% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+  @media (min-width: 64rem) {
+    .flow-track {
+      animation-name: flow-dash-x;
+    }
+    .flow-packet {
+      top: 50%;
+      left: 0;
+      animation-name: flow-packet-x;
+    }
+    @keyframes flow-dash-x {
+      to { background-position: 12px 0; }
+    }
+    @keyframes flow-packet-x {
+      0% { left: 0%; opacity: 0; }
+      8%, 92% { opacity: 1; }
+      100% { left: 100%; opacity: 0; }
+    }
+  }
+}

@@ -52,9 +52,10 @@ ${projects.map((p) => `  RewriteRule ^${p.oldPath.slice(1).replace(/\/$/, "")}/?
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  # Тестовый адрес *.tw1.ru не должен попадать в поиск
-  SetEnvIf Host "\\.tw1\\.ru$" TEST_HOST
-  Header always set X-Robots-Tag "noindex, nofollow" env=TEST_HOST
+  # Индексируется только боевой домен ur-gk.ru; тестовые адреса (*.tw1.ru, new.ur-gk.ru и т. п.)
+  # закрыты от поиска, чтобы не было дублей старого сайта
+  SetEnvIf Host "^(www\\.)?ur-gk\\.ru$" PROD_HOST
+  Header always set X-Robots-Tag "noindex, nofollow" env=!PROD_HOST
 
   # Скрипты и стили с хешем в имени не меняются — кэш на год
   <If "%{REQUEST_URI} =~ m#^/_next/static/#">

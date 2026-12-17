@@ -8,11 +8,15 @@ type Item = { href: string; label: string };
 /** Главное меню: текущий раздел подсвечен и помечен для экранных дикторов. */
 export function MainNav({ items }: { items: readonly Item[] }) {
   const pathname = usePathname();
+  // Подсвечиваем самый точный пункт: на /solutions/web-razrabotka/ — «Веб-разработка», а не «Решения»
+  const currentHref = items
+    .filter((item) => pathname.startsWith(item.href))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
   return (
     <ul className="flex overflow-x-auto text-sm sm:gap-1 sm:text-[15px]">
       {items.map((item) => {
-        const current = pathname === item.href || pathname.startsWith(item.href);
+        const current = item.href === currentHref;
         return (
           <li key={item.href}>
             <Link

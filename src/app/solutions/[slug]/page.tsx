@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ContactBand, Container, PageIntro } from "@/components/sections";
 import { JsonLd, organizationId } from "@/components/json-ld";
 import { SolutionIcon } from "@/components/solution-icon";
+import { CaseStudies, FlowSchema, ScenarioGrid, WorkSteps } from "@/components/direction";
+import { solutionCases, webDevelopment, type Direction } from "@/content/directions";
 import { groups, solutions } from "@/content/site";
+
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
+
+/** Решения, у которых есть своя расширенная страница-направление */
+const directions: Record<string, Direction> = { "web-razrabotka": webDevelopment };
 
 export function generateStaticParams() {
   return solutions.map((s) => ({ slug: s.slug }));
@@ -40,6 +47,8 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
   const solution = findSolution(slug);
   if (!solution) notFound();
 
+  const direction = directions[solution.slug];
+  const cases = solutionCases[solution.slug];
   const related = solutions.filter((s) => s.group === solution.group && s.slug !== solution.slug);
 
   return (
@@ -73,6 +82,14 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
         <p>{solution.intro}</p>
       </PageIntro>
 
+      {direction ? (
+        <>
+          <FlowSchema title={direction.flowTitle} steps={direction.flow} />
+          <ScenarioGrid title={direction.scenariosTitle} items={direction.scenarios} />
+          <CaseStudies featured={direction.featured} more={direction.more} />
+          <WorkSteps />
+        </>
+      ) : (
       <Container className="grid gap-14 py-16 md:grid-cols-[1fr_18rem]">
         <section>
           <h2 className="mb-6 text-2xl">Что делаем</h2>
@@ -106,6 +123,30 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
           </ul>
         </aside>
       </Container>
+      )}
+
+      {cases && (
+        <>
+          <CaseStudies featured={cases.slice(0, 2)} more={cases.slice(2)} />
+          <Container className="pb-16">
+            <Link
+              href="/avtomatizatsiya-biznesa/"
+              className="group flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-card p-6 transition-colors hover:border-luminous sm:p-8"
+            >
+              <span>
+                <span className="block font-heading text-xl font-semibold">Как мы связываем Битрикс24 и 1С</span>
+                <span className="mt-1 block text-muted-foreground">
+                  Схема автоматизации от заявки до отчёта и все примеры внедрений
+                </span>
+              </span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="size-6 text-muted-foreground transition-[translate,color] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-luminous"
+              />
+            </Link>
+          </Container>
+        </>
+      )}
 
       <ContactBand solution={solution.slug} />
     </>

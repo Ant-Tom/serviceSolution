@@ -12,20 +12,20 @@ export function SiteHeader() {
         <Link href="/" className="mr-auto rounded-md" aria-label={`${company.fullName}, на главную`}>
           <Logo />
         </Link>
-        <nav aria-label="Основное меню" className="order-3 -mx-3 w-[calc(100%+1.5rem)] lg:order-none lg:mx-0 lg:w-auto">
+        <nav aria-label="Основное меню" className="order-3 -mx-3 w-[calc(100%+1.5rem)] xl:order-none xl:mx-0 xl:w-auto">
           <MainNav items={nav} />
         </nav>
         <div className="flex items-center gap-2">
           <a
             href={company.phoneHref}
-            className="hidden rounded-full px-3 py-1.5 font-medium tabular-nums transition-colors hover:bg-secondary xl:block"
+            className="hidden rounded-full px-3 py-1.5 font-medium tabular-nums transition-colors hover:bg-secondary 2xl:block"
           >
             {company.phone}
           </a>
           <a
             href={company.phoneHref}
             aria-label={`Позвонить: ${company.phone}`}
-            className="grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground xl:hidden"
+            className="grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground 2xl:hidden"
           >
             <Phone aria-hidden="true" className="size-[18px]" />
           </a>
