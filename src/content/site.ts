@@ -19,20 +19,20 @@ export type GroupId = "security" | "infra" | "business";
 export const groups: Record<GroupId, { title: string; text: string }> = {
   security: {
     title: "Безопасность объекта",
-    text: "Видеонаблюдение, контроль доступа и пожарная сигнализация на одной схеме.",
+    text: "Проектируем системы для проходных, цехов, офисов и общественных зданий.",
   },
   infra: {
     title: "Инфраструктура",
-    text: "Сети, связь и инженерные системы, на которых держится работа офиса и производства.",
+    text: "Связываем офисы и филиалы, следим за температурой в серверных.",
   },
   business: {
-    title: "Автоматизация бизнеса",
-    text: "Внедряем CRM и 1С, разрабатываем сайты, мобильные приложения и микросервисы.",
+    title: "Автоматизация и разработка",
+    text: "Связываем заказы на сайте с продажами и складским учётом.",
   },
 };
 
 export type Solution = {
-  slug: string;
+  slug: keyof typeof catalog;
   group: GroupId;
   title: string;
   short: string;
@@ -42,15 +42,27 @@ export type Solution = {
   layer?: "camera" | "access" | "fire" | "network" | "phone";
 };
 
+// Для формы на клиенте нужны только адрес и название.
+export const catalog = {
+  "videonablyudenie": { slug: "videonablyudenie", title: "Видеонаблюдение" },
+  "skud": { slug: "skud", title: "Контроль доступа" },
+  "okhranno-pozharnaya-signalizatsiya": { slug: "okhranno-pozharnaya-signalizatsiya", title: "Охранно-пожарная сигнализация" },
+  "korporativnye-seti": { slug: "korporativnye-seti", title: "Корпоративные сети" },
+  "telefoniya": { slug: "telefoniya", title: "Телефония" },
+  "obsluzhivanie-infrastruktury": { slug: "obsluzhivanie-infrastruktury", title: "Обслуживание инфраструктуры" },
+  "sovmestnaya-rabota": { slug: "sovmestnaya-rabota", title: "Битрикс24 и совместная работа" },
+  "1s-predpriyatie": { slug: "1s-predpriyatie", title: "1С:Предприятие" },
+  "web-razrabotka": { slug: "web-razrabotka", title: "Заказная разработка" },
+} as const;
+
 export const solutions: Solution[] = [
   {
-    slug: "videonablyudenie",
+    ...catalog["videonablyudenie"],
     group: "security",
     layer: "camera",
-    title: "Видеонаблюдение",
     short: "IP- и аналоговые камеры, тепловизоры, видеоаналитика",
     intro:
-      "Подбираем камеры и программное обеспечение под задачу объекта: охрана периметра, контроль производственных зон, учёт транспорта. Монтируем, настраиваем архив и удалённый доступ, затем берём систему на обслуживание.",
+      "Для въезда подбираем камеры с распознаванием номеров, для цеха — с обзором рабочих зон. Устанавливаем камеры и регистраторы, настраиваем срок хранения записей и удалённый просмотр.",
     services: [
       "IP-системы видеонаблюдения",
       "Аналоговые системы высокой чёткости",
@@ -62,10 +74,9 @@ export const solutions: Solution[] = [
     ],
   },
   {
-    slug: "skud",
+    ...catalog["skud"],
     group: "security",
     layer: "access",
-    title: "Контроль доступа",
     short: "СКУД, распознавание лиц, учёт рабочего времени",
     intro:
       "Ставим турникеты, считыватели и биометрию, связываем их с учётом рабочего времени и кадровыми системами. Для торговых и общественных зон устанавливаем счётчики посетителей.",
@@ -78,10 +89,9 @@ export const solutions: Solution[] = [
     ],
   },
   {
-    slug: "okhranno-pozharnaya-signalizatsiya",
+    ...catalog["okhranno-pozharnaya-signalizatsiya"],
     group: "security",
     layer: "fire",
-    title: "Охранно-пожарная сигнализация",
     short: "Проект, монтаж и обслуживание ОПС",
     intro:
       "Лицензированные специалисты проектируют систему по нормам, монтируют её и сдают в эксплуатацию. После запуска проводим регламентное обслуживание и готовим документы для проверок.",
@@ -92,13 +102,12 @@ export const solutions: Solution[] = [
     ],
   },
   {
-    slug: "korporativnye-seti",
+    ...catalog["korporativnye-seti"],
     group: "infra",
     layer: "network",
-    title: "Корпоративные сети",
     short: "СКС, Wi-Fi, проектирование сетей",
     intro:
-      "Проектируем сеть с запасом на рост компании, прокладываем структурированные кабельные системы и разворачиваем Wi-Fi с ровным покрытием по всему зданию.",
+      "По плану помещений определяем, где поставить точки доступа Wi-Fi и как проложить кабель. Подключаем рабочие места и проверяем покрытие сети.",
     services: [
       "Проектирование корпоративных сетей",
       "Монтаж кабельных сетей (СКС)",
@@ -106,10 +115,9 @@ export const solutions: Solution[] = [
     ],
   },
   {
-    slug: "telefoniya",
+    ...catalog["telefoniya"],
     group: "infra",
     layer: "phone",
-    title: "Телефония",
     short: "IP-АТС, номера 8-800, интеграция с CRM",
     intro:
       "Переводим связь на IP-телефонию, настраиваем голосовое меню и подключаем АТС к CRM, чтобы каждый звонок попадал в карточку клиента.",
@@ -121,12 +129,11 @@ export const solutions: Solution[] = [
     ],
   },
   {
-    slug: "obsluzhivanie-infrastruktury",
+    ...catalog["obsluzhivanie-infrastruktury"],
     group: "infra",
-    title: "Обслуживание инфраструктуры",
-    short: "Мониторинг, климат и санитарные системы",
+    short: "Контроль температуры и обеззараживание воздуха",
     intro:
-      "Следим за состоянием инженерных систем и оборудования: мониторинг температуры, автоматический замер температуры тела на входе, обеззараживание воздуха в помещениях.",
+      "Подключаем датчики температуры в серверных к системе мониторинга. Для проходных и офисов устанавливаем оборудование для измерения температуры тела и обеззараживания воздуха.",
     services: [
       "Мониторинг температуры",
       "Автоматическое измерение температуры тела",
@@ -134,12 +141,11 @@ export const solutions: Solution[] = [
     ],
   },
   {
-    slug: "sovmestnaya-rabota",
+    ...catalog["sovmestnaya-rabota"],
     group: "business",
-    title: "Битрикс24 и совместная работа",
     short: "Внедрение, документооборот, обучение",
     intro:
-      "Внедряем Битрикс24 в облаке и в коробке, настраиваем бизнес-процессы и документооборот, обучаем сотрудников. Входим в число лидеров продаж коробочной версии в ПФО.",
+      "Разворачиваем Битрикс24 в облаке или на вашем сервере. Настраиваем обработку заявок, согласование платежей и обмен документами. Обучаем сотрудников на примерах из их работы.",
     services: [
       "Внедрение Битрикс24",
       "Битрикс24 в коробке и в облаке",
@@ -150,9 +156,8 @@ export const solutions: Solution[] = [
     ],
   },
   {
-    slug: "1s-predpriyatie",
+    ...catalog["1s-predpriyatie"],
     group: "business",
-    title: "1С:Предприятие",
     short: "Настройка, ЭДО, интеграция с сайтом",
     intro:
       "Настраиваем и сопровождаем 1С, подключаем электронный документооборот и связываем учёт с сайтом и CRM, чтобы данные не приходилось переносить вручную.",
@@ -163,10 +168,9 @@ export const solutions: Solution[] = [
     ],
   },
   {
-    slug: "web-razrabotka",
+    ...catalog["web-razrabotka"],
     group: "business",
-    title: "Заказная разработка",
-    short: "Сайты, приложения для iOS и Android, микросервисы и ИИ",
+    short: "Сайты на Vue и React, приложения для iOS и Android, микросервисы на Java и Go",
     intro:
       "Создаём сайты на Vue и React, приложения для iOS на Swift и для Android на Kotlin. Пишем микросервисы на Java (Spring Boot) и Go (Golang).",
     services: [

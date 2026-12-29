@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Cctv, Flame, MousePointerClick, Pause, Phone, Play, ScanFace, Wifi } from "lucide-react";
-import { solutions, type Solution } from "@/content/site";
+import type { Solution } from "@/content/site";
 
 type Layer = NonNullable<Solution["layer"]>;
 const markers = {
@@ -13,9 +13,9 @@ const markers = {
   fire: { x: 53, y: 32, Icon: Flame },
   phone: { x: 32, y: 79, Icon: Phone },
 };
-const systems = solutions.filter((s): s is Solution & { layer: Layer } => Boolean(s.layer));
+type System = Pick<Solution, "slug" | "title" | "short"> & { layer: Layer };
 
-export function FloorPlan({ children }: { children: React.ReactNode }) {
+export function FloorPlan({ systems, children }: { systems: System[]; children: React.ReactNode }) {
   const panel = useRef<HTMLElement>(null);
   const [selected, setSelected] = useState<Layer | null>(null);
   const [preview, setPreview] = useState<Layer | null>(null);
@@ -50,15 +50,15 @@ export function FloorPlan({ children }: { children: React.ReactNode }) {
             </g>
           </g>
           <g {...layer("network")} stroke="#009eac" strokeWidth="3" fill="none">
-            <path className="signal" strokeDasharray="9 7" d="M486 222l-72 36-92-46-101 51-38-19m139-32-37-19"/>
-            <circle cx="486" cy="222" r="5" fill="#a2fbff"/>
+            <path strokeDasharray="9 7" d="M486 222l-72 36-92-46-101 51-38-19m139-32-37-19"/>
+            <circle className="packet" cx="486" cy="222" r="5" fill="#a2fbff"/>
           </g>
           <g {...layer("fire")} fill="#e5484d">
             <circle cx="350" cy="200" r="6" stroke="white" strokeWidth="2"/>
             <circle className="pulse" cx="350" cy="200" r="13" opacity=".25"/>
           </g>
           <g {...layer("phone")} fill="none" stroke="#3262da" strokeWidth="3" strokeLinecap="round">
-            <path className="ring" d="M270 242q-8-6-4-15m-4 19q-10-10-5-23"/>
+            <path className="phone-wave" d="M270 242q-8-6-4-15m-4 19q-10-10-5-23"/>
           </g>
           <g {...layer("access")}>
             <path className="boom" stroke="#ff6a2b" strokeWidth="5" strokeLinecap="round" d="M372 329l32-16"/>
@@ -89,7 +89,7 @@ export function FloorPlan({ children }: { children: React.ReactNode }) {
       </div>
       <figcaption className="flex min-h-24 items-center justify-center sm:min-h-20" aria-live="polite">
         {current ? (
-          <Link href={`/solutions/${current.slug}/`} className="flex w-full items-center gap-3 rounded-2xl border border-border bg-card px-4 py-2 hover:border-luminous">
+          <Link key={current.slug} href={`/solutions/${current.slug}/`} className="flex w-full items-center gap-3 rounded-2xl border border-border bg-card px-4 py-2 hover:border-luminous">
             <span className="flex-1 text-sm"><strong className="block text-link">{current.title}</strong>
               <span className="text-muted-foreground">{current.short}</span>
             </span>

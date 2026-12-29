@@ -1,10 +1,10 @@
 // Общая часть формы заявки: проверка полей и тексты.
 // Используется и серверным действием (Node.js), и статической версией (PHP на хостинге).
-import { company, solutions } from "@/content/site";
+import { company, catalog } from "@/content/site";
 
 // Тему заявки можно уточнить, не создавая отдельных страниц для каждого вида разработки.
 export const leadOptions = [
-  ...solutions.map(({ slug, title }) => ({ slug, title })),
+  ...Object.values(catalog),
   { slug: "development-web", title: "Сайт или веб-приложение" },
   { slug: "development-mobile", title: "Мобильное приложение" },
   { slug: "development-services", title: "Микросервисы" },

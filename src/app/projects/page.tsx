@@ -18,8 +18,7 @@ export default function ProjectsPage() {
   return (
     <>
       <PageIntro crumbs={[{ name: "Проекты", path: "/projects/" }]} title="Выполненные проекты">
-        {projects.length} проектов для заводов, школ, банков, клиник и торговли: от турникетов до
-        корпоративных порталов.
+        Как мы связали проходную мебельного цеха с 1С, объединили телефонию в филиалах банка и установили пожарную сигнализацию в глэмпинге.
       </PageIntro>
       <Container className="py-12">
         <nav aria-label="Разделы проектов" className="mb-10 flex flex-wrap gap-2">

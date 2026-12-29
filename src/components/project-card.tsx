@@ -9,7 +9,7 @@ export function ProjectCard({ project, priority = false }: { project: Project; p
   return (
     <Link
       href={`/projects/${project.slug}/`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-luminous hover:shadow-[0_14px_34px_-20px_rgb(14_26_43/0.45)]"
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-luminous"
     >
       <div className={`relative aspect-[3/2] overflow-hidden ${cover.fit === "contain" ? "bg-white" : "bg-secondary"}`}>
         <Image
@@ -32,7 +32,7 @@ export function ProjectCard({ project, priority = false }: { project: Project; p
             className="mt-1 size-5 shrink-0 text-muted-foreground transition-[translate,color] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-luminous"
           />
         </span>
-        <span className="line-clamp-3 text-sm text-muted-foreground">{project.task}</span>
+        <span className="text-sm text-muted-foreground">{project.task}</span>
       </div>
     </Link>
   );

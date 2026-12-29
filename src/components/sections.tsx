@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { breadcrumbLd, JsonLd, type Crumb } from "@/components/json-ld";
 import { LeadForm } from "@/components/lead-form";
-import { SolutionIcon } from "@/components/solution-icon";
+import { ServiceSketch } from "@/components/service-sketch";
 import { company, groups, solutions, type GroupId } from "@/content/site";
 
 export function Container({ className = "", children }: { className?: string; children: React.ReactNode }) {
@@ -67,29 +67,28 @@ export function SolutionGroups() {
   return (
     <div className="space-y-12">
       {(Object.keys(groups) as GroupId[]).map((id) => (
-        <div key={id} className="reveal grid gap-6 lg:grid-cols-[16rem_1fr] lg:gap-10">
+        <div key={id} className="grid gap-5 lg:grid-cols-[15rem_1fr] lg:gap-9">
           <div className="lg:pt-2">
             <h3 className="text-xl">{groups[id].title}</h3>
             <p className="mt-2 text-muted-foreground">{groups[id].text}</p>
           </div>
-          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3">
             {solutions
               .filter((s) => s.group === id)
               .map((s) => (
                 <li key={s.slug}>
                   <Link
                     href={`/solutions/${s.slug}/`}
-                    className="group relative flex h-full items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-luminous hover:shadow-[0_14px_34px_-20px_rgb(14_26_43/0.45)] sm:flex-col sm:items-start sm:p-5"
+                    data-service={s.slug}
+                    className="service-link group relative flex h-full items-center gap-4 bg-card p-4 focus-visible:outline-offset-[-3px] md:flex-col md:items-start md:p-5"
                   >
-                    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-secondary text-luminous transition-colors group-hover:bg-luminous group-hover:text-white">
-                      <SolutionIcon slug={s.slug} className="service-icon size-[22px]" />
-                    </span>
+                    <ServiceSketch slug={s.slug} />
                     <ArrowUpRight
                       aria-hidden="true"
-                      className="order-last size-5 shrink-0 text-muted-foreground transition-[translate,color] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-luminous sm:absolute sm:top-5 sm:right-5"
+                      className="order-last size-5 shrink-0 text-muted-foreground transition-[translate,color] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-luminous md:absolute md:top-5 md:right-5"
                     />
                     <span className="min-w-0 flex-1">
-                      <span className="block font-heading text-lg leading-snug font-semibold hyphens-auto">{s.title}</span>
+                      <span className="block font-heading text-lg leading-snug font-semibold hyphens-auto group-hover:text-link group-focus-visible:text-link">{s.title}</span>
                       <span className="mt-1 block text-sm text-muted-foreground">{s.short}</span>
                     </span>
                   </Link>
@@ -110,12 +109,12 @@ export function ContactBand({ solution }: { solution?: string }) {
         <Container className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
           <div>
             <h2 className="max-w-[16ch] text-3xl leading-tight sm:text-5xl">
-              {development ? "Обсудим ваш проект" : "Расскажите, что нужно на объекте"}
+              {development ? "Что нужно разработать?" : "Обсудим задачу"}
             </h2>
             <p className="mt-5 max-w-md text-band-muted">
               {development
-                ? "Расскажите, кто будет пользоваться продуктом и какие задачи он должен решать. Обсудим интеграции и оценим объём работ."
-                : "Инженер перезвонит, уточнит задачу и предложит время для обследования. Консультация и предварительная смета бесплатны."}
+                ? "Опишите, кто будет пользоваться сайтом или приложением и что нужно связать с вашими системами. Перезвоним, чтобы уточнить детали и оценить объём работ."
+                : "Оставьте номер телефона. Инженер перезвонит в рабочее время и уточнит детали. За консультацию и предварительную смету платить не нужно."}
             </p>
             <div className="mt-10 space-y-1">
               <a href={company.phoneHref} className="block w-fit font-heading text-2xl font-semibold tabular-nums underline-offset-4 hover:underline">

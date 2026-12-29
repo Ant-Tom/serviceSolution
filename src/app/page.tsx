@@ -1,4 +1,3 @@
-import { FactCount } from "@/components/fact-count";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Office } from "@/components/office";
@@ -7,7 +6,7 @@ import { JsonLd, organizationLd } from "@/components/json-ld";
 import { ContactBand, Container, linkClass, SectionHeading, SolutionGroups } from "@/components/sections";
 import { ProjectGrid } from "@/components/project-card";
 import { projects } from "@/content/projects";
-import { company, partners, solutions, statuses } from "@/content/site";
+import { company, solutions, statuses, type Solution } from "@/content/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -17,10 +16,14 @@ const projectUnit = new Intl.PluralRules("ru").select(projects.length);
 const projectLabel = projectUnit === "one" ? "проект" : projectUnit === "few" ? "проекта" : "проектов";
 const facts = [
   { value: String(company.since), label: "год основания" },
-  { value: solutions.length, label: "направлений под ключ" },
+  { value: solutions.length, label: "направлений работы" },
   { value: projects.length, label: `${projectLabel} в портфолио` },
   { value: "Platinum", label: "статус у Kaspersky и «Кода безопасности»" },
 ];
+
+const systems = solutions
+  .filter((s): s is Solution & { layer: NonNullable<Solution["layer"]> } => !!s.layer)
+  .map(({ layer, title, short, slug }) => ({ layer, title, short, slug }));
 
 export default function Home() {
   return (
@@ -35,17 +38,17 @@ export default function Home() {
                 <span className="h-px w-8 bg-luminous" /> Системный интегратор · Казань
               </p>
               <h1 className="hero-heading">
-                Безопасность, <br />сети и <span className="text-link">автоматизация</span> <br />для вашего объекта
+                Системы <br />безопасности, сети <br />и <span className="text-link">автоматизация</span>
               </h1>
               <p className="mt-6 max-w-[46ch] text-base text-muted-foreground sm:text-lg">
-                С {company.since} года внедряем инженерные и ИТ-системы для бизнеса. Разрабатываем сайты, мобильные приложения и микросервисы.
+                Устанавливаем камеры и турникеты, прокладываем сети, связываем телефонию с CRM и 1С. Разрабатываем сайты, мобильные приложения и микросервисы.
               </p>
               <div className="mt-7 flex flex-wrap gap-2 sm:gap-3">
                 <Link
                   href="#request"
                   className="rounded-full bg-cta px-4 py-3 text-sm font-semibold sm:px-6 sm:py-3.5 sm:text-base text-cta-foreground transition-[background-color,scale] hover:bg-cta-hover active:scale-[0.97]"
                 >
-                  Заказать обследование
+                  Обсудить проект
                 </Link>
                 <Link
                   href="/solutions/"
@@ -55,7 +58,7 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-            <FloorPlan>
+            <FloorPlan systems={systems}>
               <Office />
             </FloorPlan>
           </div>
@@ -64,7 +67,7 @@ export default function Home() {
               <div key={f.label} className="flex flex-col-reverse justify-end gap-1">
                 <dt className="text-sm text-muted-foreground">{f.label}</dt>
                 <dd className="font-heading text-2xl font-semibold sm:text-3xl">
-                  {typeof f.value === "number" ? <FactCount value={f.value} /> : f.value}
+                  {f.value}
                 </dd>
               </div>
             ))}
@@ -74,7 +77,7 @@ export default function Home() {
 
       <section>
         <Container className="py-20">
-          <SectionHeading title="Берём на себя весь цикл: обследование, проект, монтаж и обслуживание" />
+          <SectionHeading title="Что мы делаем" />
           <SolutionGroups />
         </Container>
       </section>
@@ -93,14 +96,12 @@ export default function Home() {
       <section>
         <Container className="reveal grid gap-12 py-20 md:grid-cols-2">
           <div>
-            <h2 className="text-3xl sm:text-4xl">Делаем сложное простым</h2>
+            <h2 className="text-3xl sm:text-4xl">После запуска</h2>
             <p className="mt-5 max-w-prose text-lg text-muted-foreground">
-              Для многих компаний серверы, сети и системы безопасности — чёрный ящик. Мы подбираем
-              решение под задачу и бюджет, внедряем его и остаёмся рядом: обучаем сотрудников и
-              обслуживаем систему после запуска.
+              Обучаем сотрудников на их рабочих местах. Охранникам показываем, как найти запись с камеры, бухгалтерам — как проверить время смены в 1С. Если потребуется помощь, подключимся удалённо или приедем на объект.
             </p>
             <Link href="/company/" className={`mt-6 inline-block ${linkClass}`}>
-              О компании
+              О компании и партнёрах
             </Link>
           </div>
           <div>
@@ -113,19 +114,6 @@ export default function Home() {
               ))}
             </ul>
           </div>
-        </Container>
-      </section>
-
-      <section className="border-t border-border">
-        <Container className="py-16">
-          <h2 className="mb-6 text-xl">Работаем с оборудованием и ПО</h2>
-          <ul className="reveal flex flex-wrap gap-2">
-            {partners.map((p) => (
-              <li key={p} className="rounded-full border border-border bg-card px-3.5 py-1.5 text-sm text-muted-foreground">
-                {p}
-              </li>
-            ))}
-          </ul>
         </Container>
       </section>
 

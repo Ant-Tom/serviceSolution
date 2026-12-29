@@ -143,8 +143,8 @@ async function ProjectContent({ params }: { params: PageProps<"/projects/[slug]"
             )}
           </dl>
           <div className="rounded-2xl bg-band p-6 text-band-foreground">
-            <p className="font-heading text-lg font-semibold">Нужно похожее решение?</p>
-            <p className="mt-2 text-sm text-band-muted">Расскажите о задаче — инженер перезвонит и оценит проект.</p>
+            <p className="font-heading text-lg font-semibold">Оценка стоимости</p>
+            <p className="mt-2 text-sm text-band-muted">Уточним объём работ и подготовим предварительную смету.</p>
             <a
               href="#request"
               className="mt-5 inline-block rounded-full bg-cta px-5 py-3 font-semibold text-cta-foreground transition-[background-color,scale] hover:bg-cta-hover active:scale-[0.97]"

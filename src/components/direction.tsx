@@ -16,7 +16,7 @@ function projectOf(c: CaseStudy): Project {
 
 function Tag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-full border border-border bg-background px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-muted-foreground">
+    <span className="rounded bg-secondary px-2 py-1 text-xs font-medium text-foreground">
       {children}
     </span>
   );
@@ -92,7 +92,7 @@ export function CaseStudyRow({ caseStudy, flip = false }: { caseStudy: CaseStudy
           alt=""
           fill
           sizes="(min-width: 1024px) 600px, 100vw"
-          className={`transition-transform duration-500 group-hover:scale-[1.03] ${
+          className={`transition-transform duration-500 motion-safe:group-hover:scale-[1.03] ${
             cover.fit === "contain" ? "object-contain p-12" : "object-cover"
           }`}
         />
@@ -173,7 +173,7 @@ export function WorkSteps() {
   return (
     <Container className="py-16 sm:py-20">
       <SectionHeading title="Как работаем" />
-      <ol className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
+      <ol className="work-steps grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
         {workSteps.map((step, i) => (
           <li key={step.title} className="bg-card p-6">
             <span className="font-heading text-sm font-semibold text-muted-foreground tabular-nums">

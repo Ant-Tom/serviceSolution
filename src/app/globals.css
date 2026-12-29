@@ -203,8 +203,8 @@ html {
 
   @keyframes rise {
     from {
-      opacity: 0;
-      translate: 0 14px;
+      opacity: .68;
+      translate: 0 8px;
     }
   }
 
@@ -219,13 +219,14 @@ html {
 
   /* Тень у шапки появляется, когда страницу начали прокручивать */
   @supports (animation-timeline: scroll()) {
-    @keyframes header-lift {
-      to {
-        box-shadow: 0 10px 30px -18px rgb(14 26 43 / 0.35);
-      }
-    }
-    .header-lift {
-      animation: header-lift linear both;
+    @keyframes header-shadow { from { opacity: 0; } }
+    .header-lift::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: 0 10px 30px -18px rgb(14 26 43 / .35);
+      animation: header-shadow linear both;
       animation-timeline: scroll();
       animation-range: 0 96px;
     }
@@ -237,7 +238,7 @@ html {
 }
 .hero-copy { container-type: inline-size; }
 .hero-heading {
-  font-size: clamp(1.55rem, 9.42cqi, 3.75rem);
+  font-size: clamp(1.55rem, 9.3cqi, 3.75rem);
   line-height: 1.06;
   letter-spacing: -.042em;
   text-wrap: initial;
@@ -335,21 +336,29 @@ html {
     0%, 100% { transform: rotate(-12deg); }
     50% { transform: rotate(12deg); }
   }
-  @keyframes signal { to { stroke-dashoffset: -32; } }
-  @keyframes pulse { 50% { transform: scale(1.5); opacity: .08; } }
+  /* Координаты узлов кабеля в FloorPlan. Двигается только маркер. */
+  @keyframes packet {
+    0%, 96%, 100% { opacity: 0; }
+    5%, 90% { opacity: 1; }
+    22% { transform: translate(-72px, 36px); }
+    51% { transform: translate(-164px, -10px); }
+    83% { transform: translate(-265px, 41px); }
+    95%, 100% { transform: translate(-303px, 22px); }
+  }
+  @keyframes alarm-pulse { 50% { transform: scale(1.5); opacity: .08; } }
   @keyframes ring { 50% { opacity: .12; } }
   @keyframes open-gate { 20%, 55% { transform: rotate(-65deg); } }
-  @keyframes enter {
+  @keyframes office-walk {
     0%, 85%, 100% { opacity: 0; }
     8%, 68% { opacity: 1; }
     85%, 100% { transform: translate(-100px, -50px); }
   }
   .scan { animation: scan 6s ease-in-out infinite; }
-  .signal { animation: signal 2s linear infinite; }
-  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2s infinite; }
-  .ring { animation: ring 2s infinite; }
+  .packet { animation: packet 4s linear infinite; }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: alarm-pulse 2s infinite; }
+  .phone-wave { animation: ring 2s infinite; }
   .boom { transform-origin: 372px 329px; animation: open-gate 6s infinite; }
-  .visitor { animation: enter 6s linear infinite; }
+  .visitor { animation: office-walk 6s linear infinite; }
   .office:not([data-visible]) [data-muted] *,
   .office[data-paused="true"] [data-muted] *,
   .office [data-muted="true"] * { animation-play-state: paused; }
@@ -374,10 +383,78 @@ html {
   .success-check path { stroke-dasharray: 1; animation: draw .38s ease-out; }
   @keyframes unfold { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   header .brand-symbol { animation: unfold .48s ease-out; }
-  .service-icon { transition: transform .24s ease; }
-  .group:is(:hover, :focus-visible) .service-icon { transform: rotate(-8deg) scale(1.12); }
   :is(button, a).rounded-full { transition: background-color .18s, border-color .18s, scale .18s; }
   :is(button, a).rounded-full:active { scale: .97; }
   @keyframes next-page { from { opacity: .72; translate: 0 5px; } }
   main > section:first-of-type:not(.hero) { animation: next-page .22s ease-out; }
+}
+
+.service-sketch .ink { color: var(--link); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes locate {
+    from { transform: scale(.9); opacity: .8; }
+    to { transform: scale(1.65); opacity: 0; }
+  }
+  .office[data-paused="false"] .map-pin[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 2px solid var(--cta);
+    animation: locate .55s ease-out forwards;
+  }
+  .office[data-paused="false"] figcaption a { animation: next-page .2s ease-out; }
+
+  @keyframes change-photo {
+    from { opacity: .35; transform: translateX(var(--shift, 0)); }
+  }
+  .gallery[data-step="back"] { --shift: -18px; }
+  .gallery[data-step="next"] { --shift: 18px; }
+  .gallery[open] img { animation: change-photo .21s ease-out; }
+
+  /* Каждый чертёж возвращается в исходное положение после одного движения. */
+  [data-service="videonablyudenie"] { --motion: rotate(12deg); }
+  [data-service="skud"] { --motion: translateY(11px); }
+  [data-service="okhranno-pozharnaya-signalizatsiya"] { --motion: scale(1.22); --alpha: .3; }
+  [data-service="korporativnye-seti"] { --motion: translateX(21px); }
+  [data-service="telefoniya"] { --motion: scaleY(.35); }
+  [data-service="obsluzhivanie-infrastruktury"] { --motion: scaleY(1.35); }
+  [data-service="sovmestnaya-rabota"] { --motion: scale(1.18); }
+  [data-service="1s-predpriyatie"] { --motion: scaleY(.32); }
+  [data-service="web-razrabotka"] { --motion: translateX(12px); }
+  .sketch-part { transform-origin: center; transform-box: fill-box; }
+  [data-service="videonablyudenie"] .sketch-part { transform-box: view-box; }
+  :is([data-service="1s-predpriyatie"], [data-service="obsluzhivanie-infrastruktury"]) .sketch-part {
+    transform-origin: bottom;
+  }
+  @keyframes sketch {
+    50% { transform: var(--motion); opacity: var(--alpha, 1); }
+  }
+  .service-link:is(:hover, :focus-visible) .sketch-part { animation: sketch .75s ease-in-out; }
+  .work-steps { position: relative; }
+  .service-link::after, .work-steps::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--luminous);
+    transform-origin: left;
+  }
+  .service-link::after { transform: scaleX(0); transition: transform .28s; }
+  .service-link:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+  @supports (animation-timeline: view()) {
+    @media (hover: none) {
+      .service-link .sketch-part, .service-link:is(:hover, :focus-visible) .sketch-part {
+        animation: sketch linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 42%;
+      }
+    }
+    .work-steps::before {
+      animation: flow-across linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 48%;
+    }
+  }
 }

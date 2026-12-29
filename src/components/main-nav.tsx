@@ -1,10 +1,31 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 type Item = { href: string; label: string };
+
+// Не загружаем все разделы сайта при первом показе шапки.
+function NavLink({ item, current }: { item: Item; current: boolean }) {
+  const [ready, setReady] = useState(false);
+  const prepare = () => setReady(true);
+  return (
+    <Link
+      href={item.href}
+      prefetch={ready ? null : false}
+      onMouseEnter={prepare}
+      onFocus={prepare}
+      onTouchStart={prepare}
+      aria-current={current ? "page" : undefined}
+      className={`block rounded-full px-2.5 py-1.5 whitespace-nowrap transition-colors focus-visible:outline-offset-[-2px] sm:px-3 ${
+        current ? "font-medium text-link" : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+      }`}
+    >
+      {item.label}
+    </Link>
+  );
+}
 
 /** Главное меню: текущий раздел подсвечен и помечен для экранных дикторов. */
 export function MainNav({ items }: { items: readonly Item[] }) {
@@ -37,25 +58,11 @@ export function MainNav({ items }: { items: readonly Item[] }) {
 
   return (
     <ul ref={menu} className="main-nav relative isolate flex overflow-x-auto text-sm sm:gap-1 sm:text-[15px]">
-      {items.map((item) => {
-        const current = item.href === currentHref;
-        return (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              aria-current={current ? "page" : undefined}
-              // Рамка фокуса внутрь: контейнер с прокруткой обрезает внешнюю
-              className={`block rounded-full px-2.5 py-1.5 whitespace-nowrap transition-colors focus-visible:outline-offset-[-2px] sm:px-3 ${
-                current
-                  ? "font-medium text-link"
-                  : "text-muted-foreground hover:bg-secondary hover:text-foreground"
-              }`}
-            >
-              {item.label}
-            </Link>
-          </li>
-        );
-      })}
+      {items.map((item) => (
+        <li key={item.href}>
+          <NavLink item={item} current={item.href === currentHref} />
+        </li>
+      ))}
     </ul>
   );
 }

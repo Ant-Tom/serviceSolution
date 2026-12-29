@@ -11,10 +11,14 @@ export function ProjectGallery({ images, title }: { images: ProjectImage[]; titl
   const [index, setIndex] = useState(0);
 
   const open = (i: number) => {
+    dialog.current?.removeAttribute("data-step");
     setIndex(i);
     dialog.current?.showModal();
   };
-  const step = (d: number) => setIndex((i) => (i + d + images.length) % images.length);
+  const step = (d: number) => {
+    dialog.current?.setAttribute("data-step", d < 0 ? "back" : "next");
+    setIndex((i) => (i + d + images.length) % images.length);
+  };
   const current = images[index];
 
   return (
@@ -33,7 +37,7 @@ export function ProjectGallery({ images, title }: { images: ProjectImage[]; titl
                 alt=""
                 fill
                 sizes="(min-width: 640px) 33vw, 50vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
               />
             </button>
           </li>
@@ -48,7 +52,7 @@ export function ProjectGallery({ images, title }: { images: ProjectImage[]; titl
           if (e.key === "ArrowLeft") step(-1);
         }}
         onClick={(e) => e.target === dialog.current && dialog.current?.close()}
-        className="m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-black/85 backdrop:backdrop-blur-sm"
+        className="gallery m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-black/85"
       >
         <div className="relative grid h-dvh w-screen place-items-center p-4 sm:p-12">
           {current && (

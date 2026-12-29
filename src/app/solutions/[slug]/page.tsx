@@ -31,7 +31,7 @@ export async function generateMetadata(props: PageProps<"/solutions/[slug]">): P
     title: slug === "web-razrabotka"
       ? "Разработка сайтов, мобильных приложений и микросервисов в Казани"
       : `${solution.title} в Казани`,
-    description: slug === "web-razrabotka" ? solution.intro : `${solution.short}. ${solution.intro}`.slice(0, 200),
+    description: solution.intro,
     path: `/solutions/${solution.slug}/`,
   });
 }
@@ -107,7 +107,7 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
 
         <aside className="h-fit rounded-2xl border border-border bg-card p-6">
           <h2 className="text-lg">{groups[solution.group].title}</h2>
-          <p className="mt-1 mb-5 text-sm text-muted-foreground">Часто заказывают вместе</p>
+          <p className="mt-1 mb-5 text-sm text-muted-foreground">Другие услуги раздела</p>
           <ul className="space-y-1">
             {related.map((s) => (
               <li key={s.slug}>
