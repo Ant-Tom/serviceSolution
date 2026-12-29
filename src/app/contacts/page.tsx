@@ -23,7 +23,7 @@ export default function ContactsPage() {
     <>
       <JsonLd data={organizationLd} />
       <PageIntro crumbs={[{ name: "Контакты", path: "/contacts/" }]} title="Контакты">
-        По телефону можно договориться о выезде инженера. Планы помещений и техническое задание присылайте на почту.
+        Позвоните или напишите, чтобы обсудить задачу или договориться о выезде инженера.
       </PageIntro>
       <Container className="py-16">
         <dl className="divide-y divide-border border-y border-border">

@@ -107,7 +107,7 @@ export function LeadForm({ defaultSolution = "" }: { defaultSolution?: string })
           name="comment"
           rows={3}
           placeholder={defaultSolution === "web-razrabotka"
-            ? "Например, нужно приложение для выездных сотрудников с заявками из Битрикс24"
+            ? "Что нужно разработать или подключить?"
             : "Например, склад 2 000 м², нужны камеры по периметру и контроль въезда"}
           defaultValue={v.comment}
           className={inputClass}

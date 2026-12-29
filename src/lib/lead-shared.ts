@@ -5,9 +5,10 @@ import { company, catalog } from "@/content/site";
 // Тему заявки можно уточнить, не создавая отдельных страниц для каждого вида разработки.
 export const leadOptions = [
   ...Object.values(catalog),
-  { slug: "development-web", title: "Сайт или веб-приложение" },
+  { slug: "development-web", title: "Сайт" },
   { slug: "development-mobile", title: "Мобильное приложение" },
   { slug: "development-services", title: "Микросервисы" },
+  { slug: "development-bitrix24", title: "Интеграция с Битрикс24 Вайбкод" },
 ];
 
 export type LeadField = "name" | "phone" | "email" | "consent";

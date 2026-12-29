@@ -6,14 +6,11 @@ import { Suspense } from "react";
 import { ContactBand, Container, PageIntro } from "@/components/sections";
 import { JsonLd, organizationId } from "@/components/json-ld";
 import { SolutionIcon } from "@/components/solution-icon";
-import { CaseStudies, FlowSchema, ScenarioGrid, WorkSteps } from "@/components/direction";
-import { solutionCases, webDevelopment, type Direction } from "@/content/directions";
-import { groups, solutions } from "@/content/site";
+import { CaseStudies } from "@/components/direction";
+import { solutionCases } from "@/content/directions";
+import { developmentServices, groups, solutions } from "@/content/site";
 
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
-
-/** Решения, у которых есть своя расширенная страница-направление */
-const directions: Record<string, Direction> = { "web-razrabotka": webDevelopment };
 
 export function generateStaticParams() {
   return solutions.map((s) => ({ slug: s.slug }));
@@ -49,8 +46,9 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
   const solution = findSolution(slug);
   if (!solution) notFound();
 
-  const direction = directions[solution.slug];
-  const cases = solutionCases[solution.slug];
+  const development = solution.slug === "web-razrabotka";
+  const offers = development ? developmentServices : solution.services.map((name) => ({ name }));
+  const cases = development ? undefined : solutionCases[solution.slug];
   const related = solutions.filter((s) => s.group === solution.group && s.slug !== solution.slug);
 
   return (
@@ -67,9 +65,9 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
           hasOfferCatalog: {
             "@type": "OfferCatalog",
             name: solution.title,
-            itemListElement: solution.services.map((name) => ({
+            itemListElement: offers.map((service) => ({
               "@type": "Offer",
-              itemOffered: { "@type": "Service", name },
+              itemOffered: { "@type": "Service", ...service },
             })),
           },
         }}
@@ -81,50 +79,54 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
           { name: solution.title, path: `/solutions/${solution.slug}/` },
         ]}
       >
-        <p>{solution.intro}</p>
+        {!development && <p>{solution.intro}</p>}
       </PageIntro>
 
-      {direction ? (
-        <>
-          <ScenarioGrid title={direction.scenariosTitle} items={direction.scenarios} />
-          <FlowSchema title={direction.flowTitle} steps={direction.flow} />
-          <CaseStudies featured={direction.featured} more={direction.more} />
-          <WorkSteps />
-        </>
+      {development ? (
+        <Container className="py-8 sm:py-12">
+          <dl className="divide-y divide-border">
+            {developmentServices.map(({ name, description }) => (
+              <div key={name} className="grid gap-2 py-5 sm:grid-cols-[1fr_2fr] sm:gap-8 sm:py-7">
+                <dt className="font-heading text-lg font-semibold sm:text-xl">{name}</dt>
+                <dd className="max-w-prose text-muted-foreground sm:text-lg">{description}</dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
       ) : (
-      <Container className="grid gap-14 py-16 md:grid-cols-[1fr_18rem]">
-        <section>
-          <h2 className="mb-6 text-2xl">Что делаем</h2>
-          <ul className="divide-y divide-border border-y border-border">
-            {solution.services.map((service) => (
-              <li key={service} className="flex gap-4 py-4 text-lg">
-                <span aria-hidden="true" className="mt-2.5 size-2 shrink-0 rounded-full bg-luminous" />
-                {service}
-              </li>
-            ))}
-          </ul>
-        </section>
+        <Container className="grid gap-14 py-16 md:grid-cols-[1fr_18rem]">
+          <section>
+            <h2 className="mb-6 text-2xl">Что делаем</h2>
+            <ul className="divide-y divide-border border-y border-border">
+              {solution.services.map((service) => (
+                <li key={service} className="flex gap-4 py-4 text-lg">
+                  <span aria-hidden="true" className="mt-2.5 size-2 shrink-0 rounded-full bg-luminous" />
+                  {service}
+                </li>
+              ))}
+            </ul>
+          </section>
 
-        <aside className="h-fit rounded-2xl border border-border bg-card p-6">
-          <h2 className="text-lg">{groups[solution.group].title}</h2>
-          <p className="mt-1 mb-5 text-sm text-muted-foreground">Другие услуги раздела</p>
-          <ul className="space-y-1">
-            {related.map((s) => (
-              <li key={s.slug}>
-                <Link
-                  href={`/solutions/${s.slug}/`}
-                  className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-2 font-medium hover:bg-secondary"
-                >
-                  <span className="grid size-9 place-items-center rounded-lg bg-secondary text-luminous">
-                    <SolutionIcon slug={s.slug} className="size-[18px]" />
-                  </span>
-                  {s.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      </Container>
+          <aside className="h-fit rounded-2xl border border-border bg-card p-6">
+            <h2 className="text-lg">{groups[solution.group].title}</h2>
+            <p className="mt-1 mb-5 text-sm text-muted-foreground">Другие услуги раздела</p>
+            <ul className="space-y-1">
+              {related.map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    href={`/solutions/${s.slug}/`}
+                    className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-2 font-medium hover:bg-secondary"
+                  >
+                    <span className="grid size-9 place-items-center rounded-lg bg-secondary text-luminous">
+                      <SolutionIcon slug={s.slug} className="size-[18px]" />
+                    </span>
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        </Container>
       )}
 
       {cases && (

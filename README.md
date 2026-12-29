@@ -18,9 +18,10 @@ pnpm dev
 
 - `src/content/site.ts` — контакты, решения и партнёры.
 - `src/content/projects.ts` и `directions.ts` — портфолио, примеры внедрений и сценарии автоматизации.
+- `archive/projects/` — изображения снятых с публикации проектов, в сборку сайта не входят.
 - `src/app/` — страницы: главная, `/solutions`, `/solutions/[slug]`, `/projects`, `/company`, `/contacts`.
 - `src/components/office.tsx` — изометрический макет на главной. Рисунок и подвижные слои в `floor-plan.tsx` используют общие координаты 660 × 452.
-- `src/components/flow-player.tsx` — повтор схем на страницах автоматизации и веб-разработки.
+- `src/components/flow-player.tsx` — схема на странице автоматизации.
 - `src/components/lead-form.tsx` и `src/app/actions/lead.ts` — форма заявки, создаёт лид в Битрикс24.
 
 ## Переменные окружения

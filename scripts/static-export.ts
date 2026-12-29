@@ -5,7 +5,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, wri
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { projects } from "../src/content/projects.ts";
-import { projectSections, solutionSections } from "../src/lib/legacy-redirects.ts";
+import { projectSections, retiredProjects, solutionSections } from "../src/lib/legacy-redirects.ts";
 
 const out = "out";
 if (!existsSync(out)) throw new Error("Нет папки out/: сначала STATIC_EXPORT=1 next build");
@@ -34,6 +34,9 @@ ${imageNames.length ? `<FilesMatch "^(${imageNames.join("|")})$">\n  ForceType i
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # Закрываем и старые копии страниц, если архив загрузят поверх предыдущей сборки.
+  RewriteRule ^projects/(?:kommunikatsii/)?(${retiredProjects.join("|")})(/.*)?$ /projects/ [R=301,L]
 
   # Существующие файлы, включая данные навигации Next.js, отдаём без редиректа.
   RewriteCond %{REQUEST_FILENAME} -f
