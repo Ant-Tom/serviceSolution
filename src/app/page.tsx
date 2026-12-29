@@ -38,7 +38,7 @@ export default function Home() {
                 Безопасность, <br />сети и <span className="text-link">автоматизация</span> <br />для вашего объекта
               </h1>
               <p className="mt-6 max-w-[46ch] text-base text-muted-foreground sm:text-lg">
-                Проектируем, монтируем и обслуживаем инженерные и ИТ-системы предприятий с {company.since} года.
+                С {company.since} года внедряем инженерные и ИТ-системы для бизнеса. Разрабатываем сайты, мобильные приложения и микросервисы.
               </p>
               <div className="mt-7 flex flex-wrap gap-2 sm:gap-3">
                 <Link

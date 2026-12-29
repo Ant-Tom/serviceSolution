@@ -2,7 +2,7 @@
 
 import { useActionState, useId } from "react";
 import { submitLead, type LeadField, type LeadState } from "@/app/actions/lead";
-import { solutions } from "@/content/site";
+import { leadOptions } from "@/lib/lead-shared";
 
 const initialState: LeadState = { status: "idle" };
 
@@ -90,7 +90,7 @@ export function LeadForm({ defaultSolution = "" }: { defaultSolution?: string })
           className={inputClass}
         >
           <option value="">Пока не знаю, нужна консультация</option>
-          {solutions.map((s) => (
+          {leadOptions.map((s) => (
             <option key={s.slug} value={s.slug}>
               {s.title}
             </option>
@@ -106,7 +106,9 @@ export function LeadForm({ defaultSolution = "" }: { defaultSolution?: string })
           id={`${id}-comment`}
           name="comment"
           rows={3}
-          placeholder="Например: склад 2 000 м², нужны камеры по периметру и контроль въезда"
+          placeholder={defaultSolution === "web-razrabotka"
+            ? "Например, нужно приложение для выездных сотрудников с заявками из Битрикс24"
+            : "Например, склад 2 000 м², нужны камеры по периметру и контроль въезда"}
           defaultValue={v.comment}
           className={inputClass}
         />

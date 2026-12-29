@@ -103,15 +103,19 @@ export function SolutionGroups() {
 }
 
 export function ContactBand({ solution }: { solution?: string }) {
+  const development = solution === "web-razrabotka";
   return (
     <section id="request" className="scroll-mt-20 px-3 py-3 sm:px-5 sm:py-5">
       <div className="reveal rounded-3xl bg-band text-band-foreground">
         <Container className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
           <div>
-            <h2 className="max-w-[16ch] text-3xl leading-tight sm:text-5xl">Расскажите, что нужно на объекте</h2>
+            <h2 className="max-w-[16ch] text-3xl leading-tight sm:text-5xl">
+              {development ? "Обсудим ваш проект" : "Расскажите, что нужно на объекте"}
+            </h2>
             <p className="mt-5 max-w-md text-band-muted">
-              Инженер перезвонит, уточнит задачу и предложит время для обследования. Консультация и
-              предварительная смета бесплатны.
+              {development
+                ? "Расскажите, кто будет пользоваться продуктом и какие задачи он должен решать. Обсудим интеграции и оценим объём работ."
+                : "Инженер перезвонит, уточнит задачу и предложит время для обследования. Консультация и предварительная смета бесплатны."}
             </p>
             <div className="mt-10 space-y-1">
               <a href={company.phoneHref} className="block w-fit font-heading text-2xl font-semibold tabular-nums underline-offset-4 hover:underline">

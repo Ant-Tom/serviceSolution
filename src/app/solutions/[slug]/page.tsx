@@ -28,8 +28,10 @@ export async function generateMetadata(props: PageProps<"/solutions/[slug]">): P
   const solution = findSolution(slug);
   if (!solution) return {};
   return pageMetadata({
-    title: `${solution.title} в Казани`,
-    description: `${solution.short}. ${solution.intro}`.slice(0, 200),
+    title: slug === "web-razrabotka"
+      ? "Разработка сайтов, мобильных приложений и микросервисов в Казани"
+      : `${solution.title} в Казани`,
+    description: slug === "web-razrabotka" ? solution.intro : `${solution.short}. ${solution.intro}`.slice(0, 200),
     path: `/solutions/${solution.slug}/`,
   });
 }
@@ -84,8 +86,8 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
 
       {direction ? (
         <>
-          <FlowSchema title={direction.flowTitle} steps={direction.flow} />
           <ScenarioGrid title={direction.scenariosTitle} items={direction.scenarios} />
+          <FlowSchema title={direction.flowTitle} steps={direction.flow} />
           <CaseStudies featured={direction.featured} more={direction.more} />
           <WorkSteps />
         </>

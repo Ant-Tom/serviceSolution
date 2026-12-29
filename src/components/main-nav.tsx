@@ -10,7 +10,7 @@ type Item = { href: string; label: string };
 export function MainNav({ items }: { items: readonly Item[] }) {
   const menu = useRef<HTMLUListElement>(null);
   const pathname = usePathname();
-  // Подсвечиваем самый точный пункт: на /solutions/web-razrabotka/ — «Веб-разработка», а не «Решения»
+  // Подсвечиваем самый точный пункт: на /solutions/web-razrabotka/ — «Разработка», а не «Решения»
   const currentHref = items
     .filter((item) => pathname.startsWith(item.href))
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
