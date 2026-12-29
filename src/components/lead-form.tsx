@@ -20,6 +20,10 @@ export function LeadForm({ defaultSolution = "" }: { defaultSolution?: string })
   if (state.status === "success") {
     return (
       <div role="status" className="rounded-2xl border border-white/15 bg-white/[0.06] p-8">
+        <svg className="success-check mb-4 size-10" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" opacity=".35" />
+          <path d="M11 20l6 6 12-13" strokeLinecap="round" strokeLinejoin="round" pathLength="1" />
+        </svg>
         <p className="font-heading text-2xl font-semibold">Заявка отправлена</p>
         <p className="mt-2 text-band-muted">Инженер перезвонит в рабочее время.</p>
       </div>

@@ -42,5 +42,5 @@ export function MarkSvg({ idPrefix, width, height, className }: { idPrefix: stri
 /** Знак для страниц сайта: уникальные id для каждого экземпляра. */
 export function BrandMark({ className }: { className?: string }) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  return <MarkSvg idPrefix={`mark${id}`} className={className} />;
+  return <MarkSvg idPrefix={`mark${id}`} className={`brand-symbol ${className ?? ""}`} />;
 }

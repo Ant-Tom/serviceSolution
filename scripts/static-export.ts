@@ -35,6 +35,10 @@ ${imageNames.length ? `<FilesMatch "^(${imageNames.join("|")})$">\n  ForceType i
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Существующие файлы, включая данные навигации Next.js, отдаём без редиректа.
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
   # Переход на https включается в панели Timeweb («Домены и SSL»), здесь не дублируем,
   # чтобы не получить бесконечный редирект за прокси.
 

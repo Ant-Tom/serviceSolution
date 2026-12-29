@@ -1,4 +1,5 @@
 // Блоки страниц направлений: схема потока данных, типовые задачи, разборы проектов и этапы работы.
+import { FlowPlayer } from "@/components/flow-player";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -21,10 +22,6 @@ function Tag({ children }: { children: React.ReactNode }) {
   );
 }
 
-/**
- * Поток данных между системами, как кабель на плане объекта:
- * по линии бегут «пакеты», узлы — этапы. На телефоне линия вертикальная.
- */
 export function FlowSchema({ title, steps }: { title: string; steps: FlowStep[] }) {
   return (
     <section aria-labelledby="flow-title" className="border-b border-border bg-secondary/40">
@@ -32,28 +29,24 @@ export function FlowSchema({ title, steps }: { title: string; steps: FlowStep[] 
         <h2 id="flow-title" className="mb-12 max-w-[22ch] text-3xl leading-tight sm:text-4xl">
           {title}
         </h2>
-        <ol
-          className="relative grid gap-8 lg:grid-cols-[repeat(var(--n),minmax(0,1fr))] lg:gap-6"
-          style={{ "--n": steps.length } as React.CSSProperties}
-        >
-          {/* Линия: вертикальная на телефоне, горизонтальная на широком экране */}
-          <span aria-hidden="true" className="flow-track">
-            <span className="flow-packet" />
-            <span className="flow-packet [animation-delay:-2.2s]" />
-          </span>
-          {steps.map((step, i) => (
-            <li key={step.title} className="relative grid grid-cols-[3rem_1fr] gap-4 lg:block">
-              <span className="relative z-10 grid size-12 place-items-center rounded-full border-2 border-luminous bg-background font-heading text-lg font-semibold text-luminous">
-                {i + 1}
-              </span>
-              <div className="lg:mt-5">
-                <span className="text-xs font-semibold tracking-wide text-cta uppercase">{step.tool}</span>
-                <h3 className="mt-1 text-xl">{step.title}</h3>
-                <p className="mt-1.5 text-muted-foreground">{step.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <FlowPlayer>
+          <ol className="grid gap-8 lg:grid-cols-[repeat(var(--n),minmax(0,1fr))] lg:gap-6"
+            style={{ "--n": steps.length } as React.CSSProperties}>
+            {steps.map((step, i) => (
+              <li key={step.title} className="relative grid gap-4 grid-cols-[3rem_1fr] lg:block"
+                style={{ "--step": i } as React.CSSProperties}>
+                <span className="flow-node relative z-10 grid size-12 place-items-center rounded-full border-2 border-luminous bg-background font-heading text-lg font-semibold lg:mb-5">
+                  {i + 1}
+                </span>
+                <div>
+                  <span className="text-xs font-semibold tracking-wide text-link uppercase">{step.tool}</span>
+                  <h3 className="mt-1 text-xl">{step.title}</h3>
+                  <p className="mt-1.5 text-muted-foreground">{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </FlowPlayer>
       </Container>
     </section>
   );

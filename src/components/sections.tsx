@@ -82,7 +82,7 @@ export function SolutionGroups() {
                     className="group relative flex h-full items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-luminous hover:shadow-[0_14px_34px_-20px_rgb(14_26_43/0.45)] sm:flex-col sm:items-start sm:p-5"
                   >
                     <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-secondary text-luminous transition-colors group-hover:bg-luminous group-hover:text-white">
-                      <SolutionIcon slug={s.slug} className="size-[22px]" />
+                      <SolutionIcon slug={s.slug} className="service-icon size-[22px]" />
                     </span>
                     <ArrowUpRight
                       aria-hidden="true"

@@ -105,15 +105,7 @@
   --error-on-band: #ff9a8a;
 
   /* План объекта */
-  --plan-bg: #ffffff;
-  --plan-grid: rgba(14, 26, 43, 0.05);
-  --plan-wall: #0e1a2b;
-  --plan-label: #64748b;
   --layer-camera: #3d6fe0;
-  --layer-access: #ff6a2b;
-  --layer-fire: #e5484d;
-  --layer-network: #1fa7a0;
-  --layer-phone: #64748b;
 }
 
 .dark {
@@ -155,15 +147,7 @@
   --error: #ff8a7a;
   --error-on-band: #ff9a8a;
 
-  --plan-bg: #0f1d31;
-  --plan-grid: rgba(238, 242, 248, 0.05);
-  --plan-wall: #c9d4e5;
-  --plan-label: #8c9ab0;
   --layer-camera: #6f9bff;
-  --layer-access: #ff8a52;
-  --layer-fire: #ff6b6b;
-  --layer-network: #4fd1c5;
-  --layer-phone: #a9b4c6;
 
   color-scheme: dark;
 }
@@ -224,12 +208,6 @@ html {
     }
   }
 
-  /* Появление элементов первого экрана; задержка задаётся через --d */
-  .rise {
-    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: var(--d, 0ms);
-  }
-
   /* Появление блоков при прокрутке, без JavaScript; старые браузеры просто показывают блок */
   @supports (animation-timeline: view()) {
     .reveal {
@@ -254,149 +232,152 @@ html {
   }
 }
 
-/* Живой план объекта на главной: только если посетитель не просил уменьшить движение */
-@media (prefers-reduced-motion: no-preference) {
-  .plan-cam {
-    transform-box: fill-box;
-    transform-origin: 0% 50%;
-    animation: plan-sweep 7s ease-in-out infinite;
-  }
-  @keyframes plan-sweep {
-    0%, 100% { rotate: -14deg; }
-    50% { rotate: 14deg; }
-  }
-
-  .plan-flow {
-    animation: plan-flow 1.4s linear infinite;
-  }
-  @keyframes plan-flow {
-    to { stroke-dashoffset: -18; }
-  }
-
-  .plan-wave {
-    animation: plan-wave 2.4s ease-in-out infinite;
-    animation-delay: var(--d, 0s);
-  }
-  .plan-wave-2 {
-    animation-delay: calc(var(--d, 0s) + 0.3s);
-  }
-  @keyframes plan-wave {
-    0%, 100% { opacity: 0.25; }
-    40% { opacity: 1; }
-  }
-
-  .plan-led {
-    animation: plan-led 3s steps(1) infinite;
-  }
-  @keyframes plan-led {
-    0%, 90% { opacity: 1; }
-    92%, 100% { opacity: 0.15; }
-  }
-
-  .plan-blink {
-    animation: plan-blink 3s ease-in-out infinite;
-  }
-  @keyframes plan-blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.35; }
-  }
-
-  /* Турникет открывается, когда к нему подходит посетитель (цикл 12 с) */
-  .plan-gate {
-    transform-box: fill-box;
-    transform-origin: 0% 50%;
-    animation: plan-gate 12s ease-in-out infinite;
-  }
-  @keyframes plan-gate {
-    0%, 8%, 26%, 100% { rotate: 0deg; }
-    12%, 22% { rotate: -75deg; }
-  }
-
-  .plan-visitor {
-    offset-path: path("M380 452V265H200V150");
-    offset-rotate: 0deg;
-    animation: plan-walk 12s linear infinite;
-  }
-  @keyframes plan-walk {
-    0% { offset-distance: 0%; opacity: 0; }
-    3% { opacity: 1; }
-    /* подходит к турникету и ждёт, пока он откроется */
-    6%, 13% { offset-distance: 2.5%; }
-    70% { offset-distance: 100%; opacity: 1; }
-    76%, 100% { offset-distance: 100%; opacity: 0; }
-  }
+.hero {
+  background: radial-gradient(ellipse at 75% 40%, color-mix(in srgb, var(--luminous) 10%, transparent), transparent 54%);
+}
+.hero-copy { container-type: inline-size; }
+.hero-heading {
+  font-size: clamp(1.55rem, 9.42cqi, 3.75rem);
+  line-height: 1.06;
+  letter-spacing: -.042em;
+  text-wrap: initial;
+}
+@media (max-width: 369px) {
+  .hero-copy a { padding-inline: .65rem; font-size: .8125rem; }
+}
+.office {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+.office::before {
+  content: "";
+  position: absolute;
+  inset: -4% 0 12%;
+  z-index: -1;
+  background: radial-gradient(var(--luminous) 1px, transparent 1px) center / 18px 18px;
+  opacity: .21;
+  mask-image: radial-gradient(ellipse, black 44%, transparent 76%);
+}
+.office [data-muted] { transition: opacity .22s; }
+.office [data-muted="true"] { opacity: .07; }
+.map-pin {
+  position: absolute;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--link);
+  background: var(--card);
+  border: 2px solid var(--card);
+  box-shadow: 0 4px 14px #102f6933, 0 0 0 5px #3573ed22;
+  transition: background-color .2s, color .2s, scale .2s;
+}
+.map-pin::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  height: clamp(10px, 2.4vw, 32px);
+  width: 2px;
+  background: var(--luminous);
+  z-index: -1;
+}
+.map-pin[data-above]::before { top: auto; bottom: 100%; }
+.map-pin[aria-pressed="true"], .map-pin:focus-visible {
+  background: var(--cta);
+  color: var(--cta-foreground);
+}
+@media (hover: hover) {
+  .map-pin:hover:not([aria-pressed="true"]) { background: var(--primary); color: var(--primary-foreground); }
 }
 
-/* Без анимаций посетителя на плане не показываем */
-@media (prefers-reduced-motion: reduce) {
-  .plan-visitor { display: none; }
+.main-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--indicator-width, 0);
+  transform: translateX(var(--indicator-x, 0));
+  z-index: -1;
+  border-radius: 99px;
+  background: var(--secondary);
+  transition: transform .24s ease, width .24s ease;
 }
 
-/* Схема потока данных на страницах направлений: линия-кабель между этапами */
-.flow-track {
+/* У каждого шага свой отрезок, включая переменную высоту текста на телефоне. */
+.flow-player li:not(:last-child)::before,
+.flow-player li:not(:last-child)::after {
+  content: "";
   position: absolute;
   top: 1.5rem;
-  bottom: 1.5rem;
   left: calc(1.5rem - 1px);
   width: 2px;
-  --flow-line: color-mix(in srgb, var(--luminous) 55%, transparent);
-  background: repeating-linear-gradient(to bottom, var(--flow-line) 0 6px, transparent 6px 12px);
+  height: calc(100% + 2rem);
+  background: var(--border);
+  transform-origin: top;
 }
-.flow-packet {
-  display: none;
-}
+.flow-player li:not(:last-child)::after { background: var(--luminous); }
 @media (min-width: 64rem) {
-  .flow-track {
+  .flow-player li:not(:last-child)::before,
+  .flow-player li:not(:last-child)::after {
     top: calc(1.5rem - 1px);
-    bottom: auto;
     left: 1.5rem;
-    /* до центра последнего кружка */
-    right: calc((100% - (var(--n) - 1) * 1.5rem) / var(--n) - 1.5rem);
-    width: auto;
+    width: calc(100% + 1.5rem);
     height: 2px;
-    background: repeating-linear-gradient(to right, var(--flow-line) 0 6px, transparent 6px 12px);
+    transform-origin: left;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .flow-track {
-    animation: flow-dash-y 0.9s linear infinite;
+  @keyframes scan {
+    0%, 100% { transform: rotate(-12deg); }
+    50% { transform: rotate(12deg); }
   }
-  .flow-packet {
-    display: block;
-    position: absolute;
-    left: 50%;
-    width: 10px;
-    height: 10px;
-    margin: -5px 0 0 -5px;
-    border-radius: 999px;
-    background: var(--cta);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--cta) 25%, transparent);
-    animation: flow-packet-y 4.4s ease-in-out infinite;
+  @keyframes signal { to { stroke-dashoffset: -32; } }
+  @keyframes pulse { 50% { transform: scale(1.5); opacity: .08; } }
+  @keyframes ring { 50% { opacity: .12; } }
+  @keyframes open-gate { 20%, 55% { transform: rotate(-65deg); } }
+  @keyframes enter {
+    0%, 85%, 100% { opacity: 0; }
+    8%, 68% { opacity: 1; }
+    85%, 100% { transform: translate(-100px, -50px); }
   }
-  @keyframes flow-dash-y {
-    to { background-position: 0 12px; }
+  .scan { animation: scan 6s ease-in-out infinite; }
+  .signal { animation: signal 2s linear infinite; }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2s infinite; }
+  .ring { animation: ring 2s infinite; }
+  .boom { transform-origin: 372px 329px; animation: open-gate 6s infinite; }
+  .visitor { animation: enter 6s linear infinite; }
+  .office:not([data-visible]) [data-muted] *,
+  .office[data-paused="true"] [data-muted] *,
+  .office [data-muted="true"] * { animation-play-state: paused; }
+
+  @keyframes flow-in { from { transform: scaleY(0); } }
+  @keyframes flow-across { from { transform: scaleX(0); } }
+  @keyframes activate {
+    50% { transform: scale(1.09); border-color: var(--cta); }
+    to { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
   }
-  @keyframes flow-packet-y {
-    0% { top: 0%; opacity: 0; }
-    8%, 92% { opacity: 1; }
-    100% { top: 100%; opacity: 0; }
+  .flow-node { animation: activate .32s ease-out calc(var(--step) * .74s) both; }
+  .flow-player li:not(:last-child)::after {
+    animation: flow-in .59s ease-in-out calc(var(--step) * .74s + .15s) both;
   }
   @media (min-width: 64rem) {
-    .flow-track {
-      animation-name: flow-dash-x;
-    }
-    .flow-packet {
-      top: 50%;
-      left: 0;
-      animation-name: flow-packet-x;
-    }
-    @keyframes flow-dash-x {
-      to { background-position: 12px 0; }
-    }
-    @keyframes flow-packet-x {
-      0% { left: 0%; opacity: 0; }
-      8%, 92% { opacity: 1; }
-      100% { left: 100%; opacity: 0; }
-    }
+    .flow-player li:not(:last-child)::after { animation-name: flow-across; }
   }
+  .flow-player:not([data-visible]) li:not(:last-child)::after,
+  .flow-player:not([data-visible]) .flow-node { animation-play-state: paused; }
+
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+  .success-check path { stroke-dasharray: 1; animation: draw .38s ease-out; }
+  @keyframes unfold { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  header .brand-symbol { animation: unfold .48s ease-out; }
+  .service-icon { transition: transform .24s ease; }
+  .group:is(:hover, :focus-visible) .service-icon { transform: rotate(-8deg) scale(1.12); }
+  :is(button, a).rounded-full { transition: background-color .18s, border-color .18s, scale .18s; }
+  :is(button, a).rounded-full:active { scale: .97; }
+  @keyframes next-page { from { opacity: .72; translate: 0 5px; } }
+  main > section:first-of-type:not(.hero) { animation: next-page .22s ease-out; }
 }

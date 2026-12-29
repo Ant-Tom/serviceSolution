@@ -18,7 +18,7 @@ export function ProjectCard({ project, priority = false }: { project: Project; p
           fill
           priority={priority}
           sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw"
-          className={`transition-transform duration-500 group-hover:scale-[1.04] ${
+          className={`transition-transform duration-500 motion-safe:group-hover:scale-[1.04] motion-safe:group-focus-visible:scale-[1.04] ${
             cover.fit === "contain" ? "object-contain p-10" : "object-cover"
           }`}
         />

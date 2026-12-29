@@ -1,20 +1,24 @@
-import type React from "react";
+import { FactCount } from "@/components/fact-count";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Office } from "@/components/office";
 import { FloorPlan } from "@/components/floor-plan";
 import { JsonLd, organizationLd } from "@/components/json-ld";
 import { ContactBand, Container, linkClass, SectionHeading, SolutionGroups } from "@/components/sections";
 import { ProjectGrid } from "@/components/project-card";
 import { projects } from "@/content/projects";
-import { company, partners, statuses } from "@/content/site";
+import { company, partners, solutions, statuses } from "@/content/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+const projectUnit = new Intl.PluralRules("ru").select(projects.length);
+const projectLabel = projectUnit === "one" ? "проект" : projectUnit === "few" ? "проекта" : "проектов";
 const facts = [
   { value: String(company.since), label: "год основания" },
-  { value: "9", label: "направлений под ключ" },
+  { value: solutions.length, label: "направлений под ключ" },
+  { value: projects.length, label: `${projectLabel} в портфолио` },
   { value: "Platinum", label: "статус у Kaspersky и «Кода безопасности»" },
 ];
 
@@ -23,56 +27,48 @@ export default function Home() {
     <>
       <JsonLd data={organizationLd} />
 
-      <section>
-        <Container className="pt-14 pb-10 sm:pt-20">
-          <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-            <h1 className="max-w-[15ch] text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-7xl">
-              Безопасность, сети и автоматизация для вашего объекта
-            </h1>
-            <div className="rise space-y-7" style={{ "--d": "120ms" } as React.CSSProperties}>
-              <p className="text-lg text-muted-foreground">
-                Проектируем, монтируем и обслуживаем инженерные и ИТ-системы предприятий. Работаем с{" "}
-                {company.since} года, офис в Казани.
+      <section className="hero">
+        <Container className="pt-8 pb-6 sm:pt-12 lg:pt-10">
+          <div className="grid items-center gap-8 lg:grid-cols-[.95fr_1.05fr] lg:gap-4">
+            <div className="hero-copy">
+              <p className="mb-5 flex items-center gap-2 text-sm font-medium text-link">
+                <span className="h-px w-8 bg-luminous" /> Системный интегратор · Казань
               </p>
-              <div className="flex flex-wrap gap-3">
+              <h1 className="hero-heading">
+                Безопасность, <br />сети и <span className="text-link">автоматизация</span> <br />для вашего объекта
+              </h1>
+              <p className="mt-6 max-w-[46ch] text-base text-muted-foreground sm:text-lg">
+                Проектируем, монтируем и обслуживаем инженерные и ИТ-системы предприятий с {company.since} года.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-2 sm:gap-3">
                 <Link
                   href="#request"
-                  className="rounded-full bg-cta px-6 py-3.5 font-semibold text-cta-foreground transition-[background-color,scale] hover:bg-cta-hover active:scale-[0.97]"
+                  className="rounded-full bg-cta px-4 py-3 text-sm font-semibold sm:px-6 sm:py-3.5 sm:text-base text-cta-foreground transition-[background-color,scale] hover:bg-cta-hover active:scale-[0.97]"
                 >
                   Заказать обследование
                 </Link>
                 <Link
                   href="/solutions/"
-                  className="rounded-full border border-border bg-card px-6 py-3.5 font-semibold transition-[border-color,scale] hover:border-luminous active:scale-[0.97]"
+                  className="rounded-full border border-border px-4 py-3 text-sm font-semibold sm:px-6 sm:py-3.5 sm:text-base transition-[border-color,scale] hover:border-luminous active:scale-[0.97]"
                 >
                   Все решения
                 </Link>
               </div>
             </div>
+            <FloorPlan>
+              <Office />
+            </FloorPlan>
           </div>
-
-          <dl style={{ "--d": "240ms" } as React.CSSProperties} className="rise mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
+          <dl className="mt-6 grid grid-cols-2 gap-6 border-y border-border py-7 sm:grid-cols-4 lg:mt-6">
             {facts.map((f) => (
-              <div key={f.label} className="flex flex-col-reverse bg-card px-6 py-5">
-                <dt className="mt-1 text-sm text-muted-foreground">{f.label}</dt>
-                <dd className="font-heading text-3xl font-semibold tracking-tight text-luminous">{f.value}</dd>
+              <div key={f.label} className="flex flex-col-reverse justify-end gap-1">
+                <dt className="text-sm text-muted-foreground">{f.label}</dt>
+                <dd className="font-heading text-2xl font-semibold sm:text-3xl">
+                  {typeof f.value === "number" ? <FactCount value={f.value} /> : f.value}
+                </dd>
               </div>
             ))}
           </dl>
-        </Container>
-      </section>
-
-      <section aria-labelledby="plan-title">
-        <Container className="py-10">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-            <h2 id="plan-title" className="text-2xl sm:text-3xl">
-              Все системы объекта на одном плане
-            </h2>
-            <p className="text-sm text-muted-foreground">Выберите систему, чтобы выделить её на плане</p>
-          </div>
-          <div className="reveal">
-            <FloorPlan />
-          </div>
         </Container>
       </section>
 
