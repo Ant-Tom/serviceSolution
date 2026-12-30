@@ -5,8 +5,10 @@ import { notFound } from "next/navigation";
 import { ContactBand, Container, PageIntro } from "@/components/sections";
 import { JsonLd, organizationId } from "@/components/json-ld";
 import { SolutionIcon } from "@/components/solution-icon";
+import { TopicProvider } from "@/components/lead-topic";
 import { Development } from "@/components/development";
 import { CaseStudies } from "@/components/direction";
+import { projects } from "@/content/projects";
 import { solutionCases } from "@/content/directions";
 import { developmentServices, groups, solutions } from "@/content/site";
 
@@ -43,6 +45,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
     ? developmentServices.map(({ name, description, technology }) => ({ name, description: `${description} ${technology}.` }))
     : solution.services.map((name) => ({ name }));
   const cases = development ? undefined : solutionCases[solution.slug];
+  const example = solution.group !== "business" && projects.find((p) => p.inquiry === slug && p.showOnService);
   const related = solutions.filter((s) => s.group === solution.group && s.slug !== solution.slug);
 
   return (
@@ -73,13 +76,28 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
           { name: solution.title, path: `/solutions/${solution.slug}/` },
         ]}
       >
-        {!development && <p>{solution.intro}</p>}
+        <p>{solution.intro}</p>
+        {!development && (
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-base">
+            <a href="#request" className="rounded-full bg-cta px-6 py-3.5 font-semibold text-cta-foreground hover:bg-cta-hover">
+              Запросить смету
+            </a>
+            {example && (
+              <Link href={`/projects/${example.slug}/`} className="inline-flex items-center gap-1 py-3 font-medium text-link hover:underline">
+                Посмотреть проект <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            )}
+          </div>
+        )}
       </PageIntro>
 
       {development ? (
-        <Development />
+        <TopicProvider initial={solution.slug}>
+          <Development />
+          <ContactBand solution={solution.slug} />
+        </TopicProvider>
       ) : (
-        <Container className="grid gap-14 py-16 md:grid-cols-[1fr_18rem]">
+        <Container className="grid gap-8 py-10 sm:gap-14 sm:py-14 md:grid-cols-[1fr_18rem]">
           <section>
             <h2 className="mb-6 text-2xl">Что делаем</h2>
             <ul className="divide-y divide-border border-y border-border">
@@ -125,7 +143,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
               <span>
                 <span className="block font-heading text-xl font-semibold">Как мы связываем Битрикс24 и 1С</span>
                 <span className="mt-1 block text-muted-foreground">
-                  Схема автоматизации от заявки до отчёта и все примеры внедрений
+                  От звонка клиента до отчёта об оплате
                 </span>
               </span>
               <ArrowUpRight
@@ -137,7 +155,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
         </>
       )}
 
-      <ContactBand solution={solution.slug} />
+      {!development && <ContactBand solution={solution.slug} />}
     </>
   );
 }

@@ -1,6 +1,6 @@
 // Общая часть формы заявки: проверка полей и тексты.
 // Используется и серверным действием (Node.js), и статической версией (PHP на хостинге).
-import { company, catalog } from "@/content/site";
+import { company, catalog } from "../content/site.ts";
 
 // Тему заявки можно уточнить, не создавая отдельных страниц для каждого вида разработки.
 export const leadOptions = [
@@ -11,7 +11,9 @@ export const leadOptions = [
   { slug: "development-bitrix24", title: "Интеграция с Битрикс24 Вайбкод" },
 ];
 
-export type LeadField = "name" | "phone" | "email" | "consent";
+export const startOptions = ["Срочно", "В течение месяца", "Позже"] as const;
+
+export type LeadField = "phone" | "email" | "consent";
 
 export type LeadState = {
   status: "idle" | "success" | "error";
@@ -32,13 +34,17 @@ export function readLead(form: FormData) {
     phone: text(form, "phone", 30),
     email: text(form, "email", 100),
     solution: text(form, "solution", 100),
+    source: text(form, "source", 200),
+    start: startOptions.find((option) => option === form.get("start")) ?? "",
     comment: text(form, "comment", 2000),
     consent: form.get("consent") === "on" ? "on" : "",
   };
 
   const errors: LeadState["errors"] = {};
-  if (values.name.length < 2) errors.name = "Укажите, как к вам обращаться";
-  if (values.phone.replace(/\D/g, "").length < 10) errors.phone = "Укажите телефон, минимум 10 цифр";
+  const digits = values.phone.replace(/\D/g, "").length;
+  if (digits < 10 || digits > 15 || !/^\+?[0-9() .\s-]+$/.test(values.phone)) {
+    errors.phone = "Укажите номер телефона, от 10 до 15 цифр";
+  }
   if (values.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = "Проверьте адрес почты";
   if (!values.consent) errors.consent = "Нужно согласие на обработку персональных данных";
 

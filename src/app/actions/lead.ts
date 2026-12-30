@@ -1,5 +1,6 @@
 "use server";
 
+import { leadSources } from "@/lib/lead-sources";
 import { failMessage, readLead, SUCCESS_MESSAGE, type LeadState } from "@/lib/lead-shared";
 
 export type { LeadField, LeadState } from "@/lib/lead-shared";
@@ -24,12 +25,18 @@ export async function submitLead(_prev: LeadState, form: FormData): Promise<Lead
     return { status: "error", message: failMessage(), values };
   }
 
+  const source = leadSources.get(values.source);
   const fields = {
     TITLE: `Заявка с сайта${solutionTitle ? `: ${solutionTitle}` : ""}`,
-    NAME: values.name,
+    ...(values.name && { NAME: values.name }),
     PHONE: [{ VALUE: values.phone, VALUE_TYPE: "WORK" }],
     ...(values.email && { EMAIL: [{ VALUE: values.email, VALUE_TYPE: "WORK" }] }),
-    COMMENTS: [solutionTitle && `Направление: ${solutionTitle}`, values.comment].filter(Boolean).join("\n\n"),
+    COMMENTS: [
+      solutionTitle && `Направление: ${solutionTitle}`,
+      values.start && `Начало работ: ${values.start}`,
+      source && `Страница: ${source}`,
+      values.comment,
+    ].filter(Boolean).join("\n\n"),
     SOURCE_ID: "WEB",
   };
 

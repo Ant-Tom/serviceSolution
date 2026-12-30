@@ -27,9 +27,9 @@ export function PageIntro({
   return (
     <section className="border-b border-border">
       <JsonLd data={breadcrumbLd(trail)} />
-      <Container className="pt-10 pb-14 sm:pt-12 sm:pb-20">
-        <nav aria-label="Хлебные крошки" className="mb-10 text-sm text-muted-foreground">
-          <ol className="flex flex-wrap gap-x-2">
+      <Container className="pt-6 pb-8 sm:pt-9 sm:pb-12">
+        <nav aria-label="Хлебные крошки" className="mb-6 text-sm text-muted-foreground">
+          <ol className="flex flex-wrap gap-x-2 max-sm:[&>li:last-child]:hidden">
             {trail.map((c, i) => (
               <li key={c.path} className="flex gap-x-2">
                 {i > 0 && <span aria-hidden="true">/</span>}
@@ -46,8 +46,8 @@ export function PageIntro({
             ))}
           </ol>
         </nav>
-        <h1 className="max-w-[20ch] text-4xl leading-[1.05] sm:text-6xl">{title}</h1>
-        {children && <div className="mt-6 max-w-2xl text-lg text-muted-foreground">{children}</div>}
+        <h1 className="max-w-[24ch] text-[clamp(1.75rem,8vw,2.25rem)] leading-[1.1] hyphens-auto sm:text-5xl lg:text-6xl">{title}</h1>
+        {children && <div className="mt-4 max-w-2xl text-base sm:text-lg text-muted-foreground">{children}</div>}
       </Container>
     </section>
   );
@@ -65,12 +65,12 @@ export function SectionHeading({ title, children }: { title: string; children?: 
 /** Решения по трём областям: строка на область, карточки направлений справа. */
 export function SolutionGroups() {
   return (
-    <div className="space-y-12">
+    <div className="space-y-9">
       {(Object.keys(groups) as GroupId[]).map((id) => (
-        <div key={id} className="grid gap-5 lg:grid-cols-[15rem_1fr] lg:gap-9">
+        <div key={id} id={id} className="grid gap-5 lg:grid-cols-[15rem_1fr] lg:gap-9">
           <div className="lg:pt-2">
             <h3 className="text-xl">{groups[id].title}</h3>
-            <p className="mt-2 text-muted-foreground">{groups[id].text}</p>
+            <p className="mt-2 hidden text-muted-foreground lg:block">{groups[id].text}</p>
           </div>
           <ul className="grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3">
             {solutions
@@ -102,31 +102,30 @@ export function SolutionGroups() {
 }
 
 export function ContactBand({ solution }: { solution?: string }) {
-  const development = solution === "web-razrabotka";
   return (
-    <section id="request" className="scroll-mt-20 px-3 py-3 sm:px-5 sm:py-5">
-      <div className="reveal rounded-3xl bg-band text-band-foreground">
-        <Container className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+    <section id="request" aria-labelledby="request-title" tabIndex={-1} className="px-2 py-2 outline-none sm:px-5 sm:py-5">
+      <div className="rounded-3xl bg-band text-band-foreground">
+        <Container className="grid gap-6 py-7 sm:py-12 lg:grid-cols-[1fr_1.4fr] lg:gap-x-16 lg:gap-y-8 lg:py-16">
           <div>
-            <h2 className="max-w-[16ch] text-3xl leading-tight sm:text-5xl">
-              {development ? "Что нужно разработать?" : "Обсудим задачу"}
+            <h2 id="request-title" className="text-3xl leading-tight sm:text-4xl lg:text-5xl">
+              {solution === "web-razrabotka" ? "Обсудить разработку" : "Обсудить задачу"}
             </h2>
-            <p className="mt-5 max-w-md text-band-muted">
-              {development
-                ? "Кратко опишите задачу и оставьте номер для связи."
-                : "Оставьте номер телефона. Инженер перезвонит в рабочее время и уточнит детали. За консультацию и предварительную смету платить не нужно."}
+            <p className="mt-3 max-w-md text-band-muted">
+              Инженер перезвонит в рабочее время. Консультация и предварительная смета бесплатны.
             </p>
-            <div className="mt-10 space-y-1">
-              <a href={company.phoneHref} className="block w-fit font-heading text-2xl font-semibold tabular-nums underline-offset-4 hover:underline">
-                {company.phone}
-              </a>
-              <a href={`mailto:${company.email}`} className="block text-band-muted hover:text-band-foreground">
-                {company.email}
-              </a>
-              <p className="text-sm text-band-muted">{company.hours}</p>
-            </div>
           </div>
-          <LeadForm defaultSolution={solution} />
+          <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <LeadForm defaultSolution={solution} />
+          </div>
+          <div className="space-y-1 self-start border-t border-white/15 pt-5 lg:border-0 lg:pt-0">
+            <a href={company.phoneHref} className="block w-fit font-heading text-2xl font-semibold tabular-nums underline-offset-4 hover:underline">
+              {company.phone}
+            </a>
+            <p className="text-sm text-band-muted">{company.hours}</p>
+            <a href={`mailto:${company.email}`} className="block w-fit py-2 text-band-muted hover:text-band-foreground">
+              {company.email}
+            </a>
+          </div>
         </Container>
       </div>
     </section>

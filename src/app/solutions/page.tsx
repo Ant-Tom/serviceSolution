@@ -13,9 +13,13 @@ export default function SolutionsPage() {
   return (
     <>
       <PageIntro crumbs={[{ name: "Решения", path: "/solutions/" }]} title="Решения">
-        Проектируем и монтируем оборудование, настраиваем 1С и Битрикс24. Пишем сайты, мобильные приложения и микросервисы.
+        <nav aria-label="Направления" className="flex flex-wrap gap-2 text-sm font-medium text-foreground">
+          <a className="rounded-full border border-border bg-card px-4 py-3 hover:border-luminous" href="#security">Безопасность</a>
+          <a className="rounded-full border border-border bg-card px-4 py-3 hover:border-luminous" href="#infra">Сети и связь</a>
+          <a className="rounded-full border border-border bg-card px-4 py-3 hover:border-luminous" href="#business">Автоматизация и разработка</a>
+        </nav>
       </PageIntro>
-      <Container className="py-16">
+      <Container className="py-8 sm:py-12">
         <SolutionGroups />
       </Container>
       <ContactBand />

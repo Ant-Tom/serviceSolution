@@ -41,21 +41,21 @@ export default function Home() {
                 Системы <br />безопасности, сети <br />и <span className="text-link">автоматизация</span>
               </h1>
               <p className="mt-6 max-w-[46ch] text-base text-muted-foreground sm:text-lg">
-                Устанавливаем камеры и турникеты, прокладываем сети, связываем телефонию с CRM и 1С. Разрабатываем сайты, мобильные приложения и микросервисы.
+                Устанавливаем камеры и турникеты, прокладываем сети. Связываем телефонию с Битрикс24 и 1С. Разрабатываем сайты и мобильные приложения.
               </p>
               <div className="mt-7 flex flex-wrap gap-2 sm:gap-3">
-                <Link
+                <a
                   href="#request"
                   className="rounded-full bg-cta px-4 py-3 text-sm font-semibold sm:px-6 sm:py-3.5 sm:text-base text-cta-foreground transition-[background-color,scale] hover:bg-cta-hover active:scale-[0.97]"
                 >
-                  Обсудить проект
-                </Link>
-                <Link
-                  href="/solutions/"
+                  Узнать стоимость
+                </a>
+                <a
+                  href="#services"
                   className="rounded-full border border-border px-4 py-3 text-sm font-semibold sm:px-6 sm:py-3.5 sm:text-base transition-[border-color,scale] hover:border-luminous active:scale-[0.97]"
                 >
-                  Все решения
-                </Link>
+                  Все услуги
+                </a>
               </div>
             </div>
             <FloorPlan systems={systems}>
@@ -75,15 +75,15 @@ export default function Home() {
         </Container>
       </section>
 
-      <section>
-        <Container className="py-20">
-          <SectionHeading title="Что мы делаем" />
+      <section id="services">
+        <Container className="pt-6 pb-12 sm:pt-12 sm:pb-20">
+          <SectionHeading title="Услуги" />
           <SolutionGroups />
         </Container>
       </section>
 
       <section className="border-y border-border bg-secondary/40">
-        <Container className="py-20">
+        <Container className="py-12 sm:py-20">
           <SectionHeading title="Выполненные проекты">
             <Link href="/projects/" className={linkClass}>
               Все проекты

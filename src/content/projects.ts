@@ -1,3 +1,5 @@
+import type { Solution } from "./site";
+
 // Проекты перенесены со старого сайта ur-gk.ru: тексты и фотографии.
 // Фото лежат в public/projects/<slug>/: 0.webp — обложка, остальные — галерея.
 
@@ -5,6 +7,10 @@ export type ProjectImage = { src: string; width: number; height: number };
 
 export type Project = {
   slug: string;
+  /** Предварительный выбор в форме на странице проекта. */
+  inquiry?: Solution["slug"];
+  /** Разрешена ссылка с соответствующей страницы услуги. */
+  showOnService?: boolean;
   /** Адрес на старом сайте: с него стоит постоянный редирект на новую страницу. */
   oldPath: string;
   category: "Физическая безопасность" | "Автоматизация и связь" | "Защита информации";
@@ -26,6 +32,8 @@ export const projectCategories = ["Физическая безопасность
 export const projects: Project[] = [
   {
     "slug": "protivopozharnaya-bezopasnost-glempinga",
+    "showOnService": true,
+    "inquiry": "okhranno-pozharnaya-signalizatsiya",
     "oldPath": "/projects/sistemy-fizicheskoj-bezopasnosti/protivopozharnaya-bezopasnost-glempinga/",
     "category": "Физическая безопасность",
     "title": "Пожарная сигнализация в SVIYAGA Glamp",
@@ -99,6 +107,8 @@ export const projects: Project[] = [
   },
   {
     "slug": "montazh-sistemy-kontrolya-dostupa-v-shkole",
+    "showOnService": true,
+    "inquiry": "skud",
     "oldPath": "/projects/sistemy-fizicheskoj-bezopasnosti/montazh-sistemy-kontrolya-dostupa-v-shkole/",
     "category": "Физическая безопасность",
     "title": "Вход в школу Иннополиса",
@@ -152,6 +162,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "modernizatsiya-sistemy-skud-na-zavode-v-g-elabuga",
+    "inquiry": "skud",
     "oldPath": "/projects/sistemy-fizicheskoj-bezopasnosti/modernizatsiya-sistemy-skud-na-zavode-v-g-elabuga/",
     "category": "Физическая безопасность",
     "title": "Проходная завода «Аурус» в Елабуге",
@@ -200,6 +211,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "beskontaktnaya-skud-i-sistema-urv-biosmart-dlya-fabrikart",
+    "inquiry": "skud",
     "oldPath": "/projects/sistemy-fizicheskoj-bezopasnosti/beskontaktnaya-skud-i-sistema-urv-biosmart-dlya-fabrikart/",
     "category": "Физическая безопасность",
     "title": "Вход по ладони на фабрике «ФабрикАрт»",
@@ -239,6 +251,8 @@ export const projects: Project[] = [
   },
   {
     "slug": "modernizatsiya-telefonii-dlya-banka",
+    "showOnService": true,
+    "inquiry": "telefoniya",
     "oldPath": "/projects/kommunikatsii/modernizatsiya-telefonii-dlya-banka/",
     "category": "Автоматизация и связь",
     "title": "Телефония Камского коммерческого банка",
@@ -279,6 +293,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "avtomatizatsiya-parkovki-innovatsionnogo-tsentra",
+    "inquiry": "skud",
     "oldPath": "/projects/kommunikatsii/avtomatizatsiya-parkovki-innovatsionnogo-tsentra/",
     "category": "Автоматизация и связь",
     "title": "Въезд на парковку инновационного центра",
@@ -311,6 +326,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "avtomatizatsiya-internet-magazina",
+    "inquiry": "1s-predpriyatie",
     "oldPath": "/projects/kommunikatsii/avtomatizatsiya-internet-magazina/",
     "category": "Автоматизация и связь",
     "title": "Интернет-магазин kolesa-pro.ru",
@@ -388,6 +404,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "avtomatizatsiya-priema-i-obrabotki-zayavok",
+    "inquiry": "telefoniya",
     "oldPath": "/projects/kommunikatsii/avtomatizatsiya-priema-i-obrabotki-zayavok/",
     "category": "Автоматизация и связь",
     "title": "Метрологический центр «Акваметролоджи»",
@@ -420,6 +437,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "avtomatizatsiya-protsessov-raboty-meditsinskoy-kliniki",
+    "inquiry": "1s-predpriyatie",
     "oldPath": "/projects/kommunikatsii/avtomatizatsiya-protsessov-raboty-meditsinskoy-kliniki/",
     "category": "Автоматизация и связь",
     "title": "Облачная 1С для клиники «Качество жизни»",
@@ -452,6 +470,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "informatsionnyy-gradostroitelnyy-portal",
+    "inquiry": "sovmestnaya-rabota",
     "oldPath": "/projects/kommunikatsii/informatsionnyy-gradostroitelnyy-portal/",
     "category": "Автоматизация и связь",
     "title": "Согласование платежей в «ГИСГИС»",
@@ -490,6 +509,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "masshtabnaya-avtomatizatsiya-poverki-priborov-ucheta",
+    "inquiry": "sovmestnaya-rabota",
     "oldPath": "/projects/kommunikatsii/masshtabnaya-avtomatizatsiya-poverki-priborov-ucheta/",
     "category": "Автоматизация и связь",
     "title": "Диспетчерская служба поверки счётчиков",
@@ -522,6 +542,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "sozdanie-internet-magazina",
+    "inquiry": "1s-predpriyatie",
     "oldPath": "/projects/kommunikatsii/sozdanie-internet-magazina/",
     "category": "Автоматизация и связь",
     "title": "Оптовый магазин «Вавилон-С»",
@@ -554,6 +575,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "tsentralizatsiya-ucheta-i-konsolidatsiya-otchetnosti",
+    "inquiry": "1s-predpriyatie",
     "oldPath": "/projects/kommunikatsii/tsentralizatsiya-ucheta-i-konsolidatsiya-otchetnosti/",
     "category": "Автоматизация и связь",
     "title": "Единая база 1С для отделения ПФР по Татарстану",
@@ -586,6 +608,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "vnedrenie-korporativnogo-portala-dlya-tsentra-psikhologo-pedagogicheskoy-pomoshchi-detyam-i-molodezh",
+    "inquiry": "sovmestnaya-rabota",
     "oldPath": "/projects/kommunikatsii/vnedrenie-korporativnogo-portala-dlya-tsentra-psikhologo-pedagogicheskoy-pomoshchi-detyam-i-molodezh/",
     "category": "Автоматизация и связь",
     "title": "Телефон доверия центра «Доверие»",
@@ -618,6 +641,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "avtomatizatsiya-raboty-servisnogo-tsentra",
+    "inquiry": "korporativnye-seti",
     "oldPath": "/projects/sistemy-fizicheskoj-bezopasnosti/avtomatizatsiya-raboty-servisnogo-tsentra/",
     "category": "Физическая безопасность",
     "title": "Сеть и учёт для автосервиса «СТО машин»",
@@ -650,6 +674,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "montazh-sistemy-videonablyudeniya-i-kontrolya-dostupa-v-khostele",
+    "inquiry": "videonablyudenie",
     "oldPath": "/projects/sistemy-fizicheskoj-bezopasnosti/montazh-sistemy-videonablyudeniya-i-kontrolya-dostupa-v-khostele/",
     "category": "Физическая безопасность",
     "title": "Видеонаблюдение в казанском Ihostel",
@@ -723,6 +748,8 @@ export const projects: Project[] = [
   },
   {
     "slug": "vnedrenie-sistemy-monitoringa-temperatury",
+    "showOnService": true,
+    "inquiry": "obsluzhivanie-infrastruktury",
     "oldPath": "/projects/sistemy-fizicheskoj-bezopasnosti/vnedrenie-sistemy-monitoringa-temperatury/",
     "category": "Физическая безопасность",
     "title": "Температура в горячих и холодных коридорах ЦОД",
@@ -755,6 +782,8 @@ export const projects: Project[] = [
   },
   {
     "slug": "vnedrenie-sovremennoy-sistemy-videonablyudeniya",
+    "showOnService": true,
+    "inquiry": "videonablyudenie",
     "oldPath": "/projects/sistemy-fizicheskoj-bezopasnosti/vnedrenie-sovremennoy-sistemy-videonablyudeniya/",
     "category": "Физическая безопасность",
     "title": "Видеонаблюдение на пищевом производстве в Казани",
@@ -793,6 +822,8 @@ export const projects: Project[] = [
   },
   {
     "slug": "bezopasnye-seti-i-telefoniya-dlya-udalennykh-filialov",
+    "showOnService": true,
+    "inquiry": "korporativnye-seti",
     "oldPath": "/projects/sistemy-zashchity-informacii/bezopasnye-seti-i-telefoniya-dlya-udalennykh-filialov/",
     "category": "Защита информации",
     "title": "Связь между филиалами «Кама-Казань»",

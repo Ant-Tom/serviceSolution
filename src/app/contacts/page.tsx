@@ -23,9 +23,9 @@ export default function ContactsPage() {
     <>
       <JsonLd data={organizationLd} />
       <PageIntro crumbs={[{ name: "Контакты", path: "/contacts/" }]} title="Контакты">
-        Позвоните или напишите, чтобы обсудить задачу или договориться о выезде инженера.
+        Свяжитесь с нами, чтобы обсудить задачу или договориться о выезде инженера.
       </PageIntro>
-      <Container className="py-16">
+      <Container className="py-6 sm:py-10">
         <dl className="divide-y divide-border border-y border-border">
           {rows.map((r) => (
             <div key={r.label} className="grid gap-1 py-5 sm:grid-cols-[12rem_1fr]">

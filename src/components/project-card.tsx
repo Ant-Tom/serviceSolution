@@ -11,7 +11,7 @@ export function ProjectCard({ project, priority = false }: { project: Project; p
       href={`/projects/${project.slug}/`}
       className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-luminous"
     >
-      <div className={`relative aspect-[3/2] overflow-hidden ${cover.fit === "contain" ? "bg-white" : "bg-secondary"}`}>
+      <div className={`relative aspect-[3/2] overflow-hidden [content-visibility:auto] ${cover.fit === "contain" ? "bg-white" : "bg-secondary"}`}>
         <Image
           src={cover.src}
           alt=""
@@ -24,7 +24,7 @@ export function ProjectCard({ project, priority = false }: { project: Project; p
         />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-5">
-        <span className="text-sm font-medium text-luminous">{project.category}</span>
+        <span className="text-sm font-medium text-link">{project.category}</span>
         <span className="flex items-start justify-between gap-3">
           <span className="font-heading text-lg leading-snug font-semibold">{project.title}</span>
           <ArrowUpRight

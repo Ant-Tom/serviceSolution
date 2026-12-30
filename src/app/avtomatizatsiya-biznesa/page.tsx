@@ -44,7 +44,7 @@ export default function AutomationPage() {
             Обсудить автоматизацию
           </a>
           <a href="#cases" className="rounded-full border border-border px-6 py-3 font-semibold text-foreground hover:bg-secondary">
-            Смотреть примеры
+            Проекты
           </a>
         </div>
       </PageIntro>
@@ -78,7 +78,7 @@ export default function AutomationPage() {
         </ul>
       </Container>
 
-      <div id="cases" className="scroll-mt-24">
+      <div id="cases" className="pt-2">
         <CaseStudies title="Как это работает у наших клиентов" featured={automation.featured} more={automation.more} />
       </div>
       <WorkSteps />

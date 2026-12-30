@@ -66,6 +66,9 @@ async function ProjectContent({ params }: { params: PageProps<"/projects/[slug]"
         ]}
       >
         <p>{project.task}</p>
+        <a href="#request" className="mt-4 inline-flex items-center gap-2 py-2 font-semibold text-link underline-offset-4 hover:underline">
+          Обсудить похожую задачу <span aria-hidden="true">↓</span>
+        </a>
       </PageIntro>
 
       <Container className="grid gap-12 py-12 lg:grid-cols-[1fr_20rem] lg:gap-16">
@@ -149,7 +152,7 @@ async function ProjectContent({ params }: { params: PageProps<"/projects/[slug]"
               href="#request"
               className="mt-5 inline-block rounded-full bg-cta px-5 py-3 font-semibold text-cta-foreground transition-[background-color,scale] hover:bg-cta-hover active:scale-[0.97]"
             >
-              Обсудить проект
+              Запросить смету
             </a>
           </div>
         </aside>
@@ -175,7 +178,7 @@ async function ProjectContent({ params }: { params: PageProps<"/projects/[slug]"
         </section>
       )}
 
-      <ContactBand />
+      <ContactBand solution={project.inquiry} />
     </>
   );
 }

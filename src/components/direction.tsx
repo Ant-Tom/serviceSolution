@@ -98,7 +98,7 @@ export function CaseStudyRow({ caseStudy, flip = false }: { caseStudy: CaseStudy
         />
       </Link>
       <div>
-        <p className="text-sm font-medium text-luminous">{project.title}</p>
+        <p className="text-sm font-medium text-link">{project.title}</p>
         <h3 className="mt-2 text-2xl leading-tight sm:text-3xl">{caseStudy.headline}</h3>
         <div className="mt-4 flex flex-wrap gap-1.5">
           {caseStudy.tools.map((t) => (

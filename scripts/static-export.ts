@@ -4,6 +4,8 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
+import { leadOptions, startOptions } from "../src/lib/lead-shared.ts";
+import { leadSources } from "../src/lib/lead-sources.ts";
 import { projects } from "../src/content/projects.ts";
 import { projectSections, solutionSections } from "../src/lib/legacy-redirects.ts";
 
@@ -75,6 +77,11 @@ ${projects.map((p) => `  RewriteRule ^${p.oldPath.slice(1).replace(/\/$/, "")}/?
 `;
 
 writeFileSync(join(out, ".htaccess"), htaccess);
+writeFileSync(join(out, "lead-options.json"), JSON.stringify({
+  solutions: Object.fromEntries(leadOptions.map(({ slug, title }) => [slug, title])),
+  sources: Object.fromEntries(leadSources),
+  starts: startOptions,
+}));
 copyFileSync("hosting/lead.php", join(out, "lead.php"));
 
 mkdirSync("deploy", { recursive: true });

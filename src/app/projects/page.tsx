@@ -18,20 +18,19 @@ export default function ProjectsPage() {
   return (
     <>
       <PageIntro crumbs={[{ name: "Проекты", path: "/projects/" }]} title="Выполненные проекты">
-        Как мы связали проходную мебельного цеха с 1С, объединили телефонию в филиалах банка и установили пожарную сигнализацию в глэмпинге.
-      </PageIntro>
-      <Container className="py-12">
-        <nav aria-label="Разделы проектов" className="mb-10 flex flex-wrap gap-2">
+        <nav aria-label="Разделы проектов" className="flex flex-wrap gap-2 text-foreground">
           {projectCategories.map((c) => (
             <a
               key={c}
               href={`#${anchor(c)}`}
-              className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium transition-colors hover:border-luminous"
+              className="rounded-full border border-border bg-card px-4 py-3 text-sm font-medium transition-colors hover:border-luminous"
             >
               {c} <span className="text-muted-foreground">{projects.filter((p) => p.category === c).length}</span>
             </a>
           ))}
         </nav>
+      </PageIntro>
+      <Container className="py-8 sm:py-12">
         <div className="space-y-16">
           {projectCategories.map((c, ci) => (
             <section key={c} id={anchor(c)} aria-labelledby={`${anchor(c)}-title`}>

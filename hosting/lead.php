@@ -47,15 +47,25 @@ $name = $field('name', 100);
 $phone = $field('phone', 30);
 $email = $field('email', 100);
 $comment = $field('comment', 2000);
-$solution = $field('solution_title', 100);
+// Используем тот же список тем и страниц, что и в Next.js.
+$options = json_decode((string) file_get_contents(__DIR__ . '/lead-options.json'), true);
+$solution = $options['solutions'][$field('solution', 100)] ?? '';
+$source = $options['sources'][$field('source', 200)] ?? '';
+$start = $field('start', 50);
+if (!in_array($start, $options['starts'] ?? [], true)) {
+    $start = '';
+}
 $consent = ($_POST['consent'] ?? '') === 'on';
 
 // Та же проверка, что в браузере: ей нельзя доверять без повторной проверки на сервере
-if (mb_strlen($name) < 2
-    || strlen(preg_replace('/\D/', '', $phone)) < 10
-    || ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL))
+$digits = strlen(preg_replace('/\D/', '', $phone));
+if ($digits < 10 || $digits > 15 || !preg_match('/^\+?[0-9() .\s-]+$/u', $phone)
     || !$consent) {
     reply(422, ['ok' => false, 'error' => 'validation']);
+}
+
+if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    reply(422, ['ok' => false, 'error' => 'email']);
 }
 
 // Не больше 5 заявок за 10 минут с одного адреса
@@ -87,11 +97,18 @@ if ($webhook === '') {
 
 $fields = [
     'TITLE' => 'Заявка с сайта' . ($solution !== '' ? ': ' . $solution : ''),
-    'NAME' => $name,
     'PHONE' => [['VALUE' => $phone, 'VALUE_TYPE' => 'WORK']],
-    'COMMENTS' => implode("\n\n", array_filter([$solution !== '' ? 'Направление: ' . $solution : '', $comment])),
+    'COMMENTS' => implode("\n\n", array_filter([
+        $solution !== '' ? 'Направление: ' . $solution : '',
+        $start !== '' ? 'Начало работ: ' . $start : '',
+        $source !== '' ? 'Страница: ' . $source : '',
+        $comment,
+    ], static fn ($value) => $value !== '')),
     'SOURCE_ID' => 'WEB',
 ];
+if ($name !== '') {
+    $fields['NAME'] = $name;
+}
 if ($email !== '') {
     $fields['EMAIL'] = [['VALUE' => $email, 'VALUE_TYPE' => 'WORK']];
 }

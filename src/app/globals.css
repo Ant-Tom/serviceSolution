@@ -193,7 +193,18 @@
 
 /* Отступ под липкую шапку при переходе по якорю и при фокусе с клавиатуры */
 html {
-  scroll-padding-top: 7rem;
+  scroll-padding-top: 4.5rem;
+}
+@media (48rem <= width < 80rem) {
+  html { scroll-padding-top: 7rem; }
+}
+@supports not selector(:popover-open) {
+  .mobile-trigger, #mobile-nav { display: none; }
+  @media (max-width: 47.99rem) {
+    header nav { width: 100%; }
+    .main-nav { display: flex; }
+    html { scroll-padding-top: 7rem; }
+  }
 }
 
 /* Анимации только для тех, кто не просил уменьшить движение */
@@ -203,10 +214,7 @@ html {
   }
 
   @keyframes rise {
-    from {
-      opacity: .68;
-      translate: 0 8px;
-    }
+    from { translate: 0 10px; }
   }
 
   /* Появление блоков при прокрутке, без JavaScript; старые браузеры просто показывают блок */
