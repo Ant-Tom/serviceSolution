@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
   // Все страницы собираются заранее; для хостинга — ещё и выгружаются готовыми файлами
   ...(isStatic && { output: "export", images: { unoptimized: true } }),
   // Год для подвала фиксируется при сборке
-  env: { BUILD_YEAR: String(new Date().getFullYear()) },
+  env: { NEXT_PUBLIC_STATS: isStatic ? "1" : "0", BUILD_YEAR: String(new Date().getFullYear()) },
   // На старом сайте все адреса заканчивались на «/»: сохраняем это, чтобы ссылки из поиска не менялись.
   trailingSlash: true,
   poweredByHeader: false,

@@ -37,6 +37,7 @@ ${imageNames.length ? `<FilesMatch "^(${imageNames.join("|")})$">\n  ForceType i
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  RewriteRule ^funnel\\.php$ - [F,L]
   # Существующие файлы, включая данные навигации Next.js, отдаём без редиректа.
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
@@ -52,6 +53,7 @@ ${projects.map((p) => `  RewriteRule ^${p.oldPath.slice(1).replace(/\/$/, "")}/?
   RewriteRule ^company/.+$ /company/ [R=301,L]
   RewriteRule ^partners(/.*)?$ /company/ [R=301,L]
   RewriteRule ^info(/.*)?$ / [R=301,L]
+  RewriteRule ^include/licenses_detail\\.php/?$ /privacy/ [R=301,L]
   RewriteRule ^index\\.php$ / [R=301,L]
 </IfModule>
 
@@ -82,7 +84,9 @@ writeFileSync(join(out, "lead-options.json"), JSON.stringify({
   sources: Object.fromEntries(leadSources),
   starts: startOptions,
 }));
-copyFileSync("hosting/lead.php", join(out, "lead.php"));
+for (const file of ["lead.php", "stats.php", "funnel.php"]) {
+  copyFileSync(join("hosting", file), join(out, file));
+}
 
 mkdirSync("deploy", { recursive: true });
 rmSync("deploy/site.zip", { force: true });

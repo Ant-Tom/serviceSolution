@@ -1,3 +1,4 @@
+import { Analytics } from "./analytics";
 import Link from "next/link";
 import { company, nav, solutions } from "@/content/site";
 import { Logo } from "@/components/logo";
@@ -48,9 +49,11 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-border">
-        <p className="mx-auto max-w-7xl px-5 py-5 text-xs sm:px-8">
+        <div className="mx-auto max-w-7xl px-5 py-5 text-xs sm:px-8">
           © {company.since}–{process.env.BUILD_YEAR} {company.fullName}
-        </p>
+          <a href="/privacy/" className="mt-2 block w-fit py-3 underline sm:mt-0 sm:ml-6 sm:inline-block">Политика конфиденциальности</a>
+          {process.env.NEXT_PUBLIC_STATS === "1" && <Analytics />}
+        </div>
       </div>
     </footer>
   );

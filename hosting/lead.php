@@ -95,7 +95,8 @@ if ($webhook === '') {
     reply(500, ['ok' => false, 'error' => 'config']);
 }
 
-$fields = [
+require_once __DIR__ . '/stats.php';
+$fields = campaignFields() + [
     'TITLE' => 'Заявка с сайта' . ($solution !== '' ? ': ' . $solution : ''),
     'PHONE' => [['VALUE' => $phone, 'VALUE_TYPE' => 'WORK']],
     'COMMENTS' => implode("\n\n", array_filter([
@@ -129,6 +130,12 @@ $data = is_string($response) ? json_decode($response, true) : null;
 if ($status !== 200 || empty($data['result'])) {
     error_log('lead.php: Битрикс24 ответил ' . $status . ' ' . substr((string) $response, 0, 300));
     reply(502, ['ok' => false, 'error' => 'crm']);
+}
+
+try {
+    recordEvent('lead', (int) $data['result']);
+} catch (Throwable $e) {
+    error_log('stats: lead tracking failed');
 }
 
 reply(200, ['ok' => true]);

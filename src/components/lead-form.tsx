@@ -2,6 +2,7 @@
 
 import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { attachVisit, track } from "./analytics";
 import { useLeadTopic } from "./lead-topic";
 import { submitLead, type LeadField, type LeadState } from "@/app/actions/lead";
 import { leadOptions, startOptions } from "@/lib/lead-shared";
@@ -10,7 +11,7 @@ const initialState: LeadState = { status: "idle" };
 
 const ERROR_CLASS = "font-medium text-error-on-band";
 
-const PRIVACY_URL = "https://ur-gk.ru/include/licenses_detail.php";
+const PRIVACY_URL = "/privacy/";
 
 const inputClass =
   "w-full rounded-xl border border-white/25 bg-white/[0.06] px-3.5 py-3 text-base text-band-foreground placeholder:text-band-muted focus-visible:border-luminous focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-luminous aria-invalid:border-error-on-band [&>option]:bg-band";
@@ -48,6 +49,7 @@ export function LeadForm({ defaultSolution = "" }: { defaultSolution?: string })
   useEffect(() => {
     if (state.status === "success") receipt.current?.focus();
     if (state.status !== "error") return;
+    track(state.errors ? "invalid" : "failure");
     if (state.errors?.email && details.current) details.current.open = true;
     form.current?.querySelector<HTMLElement>('[aria-invalid="true"], [role="alert"]')?.focus();
   }, [state]);
@@ -95,6 +97,8 @@ export function LeadForm({ defaultSolution = "" }: { defaultSolution?: string })
         if (pending) return;
         setChanged({});
         const data = new FormData(event.currentTarget);
+        track("submit");
+        attachVisit(data);
         startTransition(() => action(data));
       }}
     >

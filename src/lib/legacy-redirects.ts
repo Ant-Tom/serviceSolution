@@ -31,5 +31,6 @@ export const legacyRedirects: { source: string; destination: string }[] = [
   { source: "/company/:path+", destination: "/company/" },
   { source: "/partners/:path*", destination: "/company/" },
   { source: "/info/:path*", destination: "/" },
+  { source: "/include/licenses_detail.php", destination: "/privacy/" },
   { source: "/index.php", destination: "/" },
 ];

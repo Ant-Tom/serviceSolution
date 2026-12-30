@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/projects/", priority: 0.7 },
     ...projects.map((p) => ({ path: `/projects/${p.slug}/`, priority: 0.5 })),
     { path: "/company/", priority: 0.6 },
+    { path: "/privacy/", priority: 0.3 },
     { path: "/contacts/", priority: 0.7 },
   ];
   return pages.map(({ path, priority }) => ({ url: absoluteUrl(path), priority }));
