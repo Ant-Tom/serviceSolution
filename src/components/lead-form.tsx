@@ -47,6 +47,7 @@ export function LeadForm({ defaultSolution = "" }: { defaultSolution?: string })
   const receipt = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (state.created) track("lead");
     if (state.status === "success") receipt.current?.focus();
     if (state.status !== "error") return;
     track(state.errors ? "invalid" : "failure");

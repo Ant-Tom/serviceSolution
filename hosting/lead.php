@@ -138,4 +138,4 @@ try {
     error_log('stats: lead tracking failed');
 }
 
-reply(200, ['ok' => true]);
+reply(200, ['ok' => true, 'created' => true]);

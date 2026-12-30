@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { enableCounters, disableCounters, metrikaEvent } from "@/lib/metrika";
 import { usePathname } from "next/navigation";
 
-const key = "site-stats-v1";
+const key = "site-stats-v2";
 const campaign = ["source", "medium", "campaign", "content", "term"];
 let touched = 0;
 let visit: Record<string, string> | undefined;
@@ -20,6 +21,8 @@ export function track(event: string) {
   try {
     if (Date.now() - touched > 1800000) start();
     touched = Date.now();
+    try { metrikaEvent(event); } catch {}
+    if (event === "lead") return;
     const body = new URLSearchParams({ event, page: location.pathname });
     const data = new FormData();
     attachVisit(data);
@@ -82,7 +85,8 @@ export function Analytics() {
   }, []);
 
   useEffect(() => {
-    if (choice !== "yes") return;
+    if (choice !== "yes") { disableCounters(); return; }
+    try { enableCounters(); } catch {}
     start();
     track("page");
     function click(e: MouseEvent) {
@@ -116,7 +120,7 @@ export function Analytics() {
       <button type="button" className="block min-h-11 underline sm:ml-5 sm:inline-block" onClick={() => setOpen(true)}>Настройки статистики</button>
       {open && (
         <aside aria-label="Статистика сайта" className="fixed inset-x-3 bottom-3 z-50 max-h-[50dvh] max-w-md overflow-auto rounded-2xl border border-border bg-card p-4 text-sm text-foreground shadow-lg sm:left-auto">
-          Разрешить статистику? Свяжем посещённые страницы и источник перехода с заявкой и сделкой в Битрикс24. <a className="text-link underline" href="/privacy/#analytics">Подробнее</a>
+          Разрешить статистику сайта и Яндекс Метрику? Используем cookies и связываем визит с заявкой в Битрикс24. <a className="text-link underline" href="/privacy/#analytics">Подробнее</a>
           <div className="mt-3 flex gap-2">
             <button type="button" className="rounded-full bg-secondary px-4 py-3" onClick={() => choose("yes")}>Разрешить</button>
             <button type="button" className="rounded-full bg-secondary px-4 py-3" onClick={() => choose("no")}>Отказаться</button>

@@ -18,6 +18,7 @@ export type LeadField = "phone" | "email" | "consent";
 export type LeadState = {
   status: "idle" | "success" | "error";
   message?: string;
+  created?: boolean;
   errors?: Partial<Record<LeadField, string>>;
   /** Введённые значения возвращаем, чтобы форма не очищалась после ошибки */
   values?: Record<string, string>;
