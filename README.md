@@ -18,7 +18,8 @@ pnpm dev
 
 - `src/content/site.ts` — контакты, решения и партнёры.
 - `src/content/projects.ts` и `directions.ts` — портфолио, примеры внедрений и сценарии автоматизации.
-- `archive/projects/` — изображения снятых с публикации проектов, в сборку сайта не входят.
+- `src/components/development.tsx` — услуги разработки без кейсов. Иллюстрации для них находятся в `public/development.svg`.
+- Портфолио сверяется с [каталогом на прежнем сайте](https://ur-gk.ru/projects/) по полю `oldPath`. Публикация в «Проектах» сама по себе не означает разработку сайта или приложения.
 - `src/app/` — страницы: главная, `/solutions`, `/solutions/[slug]`, `/projects`, `/company`, `/contacts`.
 - `src/components/office.tsx` — изометрический макет на главной. Рисунок и подвижные слои в `floor-plan.tsx` используют общие координаты 660 × 452.
 - `src/components/flow-player.tsx` — схема на странице автоматизации.

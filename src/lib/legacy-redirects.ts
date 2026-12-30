@@ -15,15 +15,6 @@ export const solutionSections = [
   "telefoniya",
 ];
 
-// Снятые с публикации материалы больше не имеют отдельных страниц.
-export const retiredProjects = [
-  "avtomatizatsiya-internet-magazina",
-  "avtomatizatsiya-onlayn-torgovli-internet-magazina",
-  "avtomatizatsiya-priema-i-obrabotki-zayavok",
-  "masshtabnaya-avtomatizatsiya-poverki-priborov-ucheta",
-  "sozdanie-internet-magazina",
-];
-
 export const projectSections = ["kommunikatsii", "sistemy-fizicheskoj-bezopasnosti", "sistemy-zashchity-informacii"];
 
 /** Правила в синтаксисе next.config: source — шаблон пути, destination — новый адрес. */
@@ -36,7 +27,6 @@ export const legacyRedirects: { source: string; destination: string }[] = [
   { source: "/catalog/:path*", destination: "/solutions/sovmestnaya-rabota/" },
   // Проекты: /projects/<раздел>/<проект>/ → /projects/<проект>/
   ...projects.map((p) => ({ source: p.oldPath, destination: `/projects/${p.slug}/` })),
-  ...retiredProjects.map((slug) => ({ source: `/projects/${slug}/:rest*`, destination: "/projects/" })),
   ...projectSections.map((section) => ({ source: `/projects/${section}/:rest*`, destination: "/projects/" })),
   { source: "/company/:path+", destination: "/company/" },
   { source: "/partners/:path*", destination: "/company/" },

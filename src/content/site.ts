@@ -55,15 +55,35 @@ export const catalog = {
   "web-razrabotka": { slug: "web-razrabotka", title: "Заказная разработка" },
 } as const;
 
+// Перечень услуг, отдельно от портфолио.
+// https://ur-gk.ru/solutions/web-razrabotka/zakaznaya-razrabotka/
+// https://ur-gk.ru/solutions/1s-predpriyatie/integratsiya-sayta-i-1s/
 export const developmentServices = [
-  { name: "Сайты", description: "Разрабатываем сайты на Vue и React." },
-  { name: "Мобильные приложения", description: "Пишем приложения для iOS на Swift и для Android на Kotlin." },
-  { name: "Микросервисы", description: "Используем Java (Spring Boot) и Go (Golang)." },
   {
-    name: "Интеграции с Битрикс24",
-    description: "Настраиваем интеграции на платформе Битрикс24 Вайбкод. Приложения работают на серверах BlackHole.",
+    id: "web",
+    name: "Сайты и интернет-магазины",
+    description: "Создаём сайты и корпоративные порталы, дорабатываем интернет-магазины. В личном кабинете покупателя можем показать его заказы и персональные цены из 1С.",
+    technology: "Vue и React",
   },
-];
+  {
+    id: "mobile",
+    name: "Мобильные приложения",
+    description: "По вашему техническому заданию проектируем экраны и навигацию. Для каждой платформы пишем отдельное приложение.",
+    technology: "Swift для iOS · Kotlin для Android",
+  },
+  {
+    id: "services",
+    name: "Микросервисы",
+    description: "Выносим обработку данных или обмен между системами в отдельный сервис. Описываем, какие данные он принимает и что возвращает.",
+    technology: "Java (Spring Boot) и Go (Golang)",
+  },
+  {
+    id: "bitrix24",
+    name: "Интеграции с Битрикс24",
+    description: "Настраиваем обмен данными между сайтом, 1С и CRM. Для нестандартной задачи можем создать приложение в Битрикс24 Вайбкод и запустить его на серверах BlackHole.",
+    technology: "1С · Битрикс24",
+  },
+] as const;
 
 export const solutions: Solution[] = [
   {

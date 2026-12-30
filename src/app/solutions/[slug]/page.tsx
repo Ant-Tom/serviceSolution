@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { ContactBand, Container, PageIntro } from "@/components/sections";
 import { JsonLd, organizationId } from "@/components/json-ld";
 import { SolutionIcon } from "@/components/solution-icon";
+import { Development } from "@/components/development";
 import { CaseStudies } from "@/components/direction";
 import { solutionCases } from "@/content/directions";
 import { developmentServices, groups, solutions } from "@/content/site";
@@ -33,21 +33,15 @@ export async function generateMetadata(props: PageProps<"/solutions/[slug]">): P
   });
 }
 
-export default function SolutionPage(props: PageProps<"/solutions/[slug]">) {
-  return (
-    <Suspense fallback={<section className="min-h-[60vh]" />}>
-      <SolutionContent params={props.params} />
-    </Suspense>
-  );
-}
-
-async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug]">["params"] }) {
+export default async function SolutionPage({ params }: PageProps<"/solutions/[slug]">) {
   const { slug } = await params;
   const solution = findSolution(slug);
   if (!solution) notFound();
 
   const development = solution.slug === "web-razrabotka";
-  const offers = development ? developmentServices : solution.services.map((name) => ({ name }));
+  const offers = development
+    ? developmentServices.map(({ name, description, technology }) => ({ name, description: `${description} ${technology}.` }))
+    : solution.services.map((name) => ({ name }));
   const cases = development ? undefined : solutionCases[solution.slug];
   const related = solutions.filter((s) => s.group === solution.group && s.slug !== solution.slug);
 
@@ -83,16 +77,7 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
       </PageIntro>
 
       {development ? (
-        <Container className="py-8 sm:py-12">
-          <dl className="divide-y divide-border">
-            {developmentServices.map(({ name, description }) => (
-              <div key={name} className="grid gap-2 py-5 sm:grid-cols-[1fr_2fr] sm:gap-8 sm:py-7">
-                <dt className="font-heading text-lg font-semibold sm:text-xl">{name}</dt>
-                <dd className="max-w-prose text-muted-foreground sm:text-lg">{description}</dd>
-              </div>
-            ))}
-          </dl>
-        </Container>
+        <Development />
       ) : (
         <Container className="grid gap-14 py-16 md:grid-cols-[1fr_18rem]">
           <section>
